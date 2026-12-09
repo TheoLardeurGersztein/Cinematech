@@ -74,8 +74,8 @@ Comptes de démonstration (développement uniquement) :
 
 ```bash
 cd frontend
-npm ci
-npm run dev        # http://localhost:5173, /api est relayé vers le backend sur le port 8000
+npm.cmd ci
+npm.cmd run dev        # http://localhost:5173, /api est relayé vers le backend sur le port 8000
 ```
 
 ## Tests et qualité

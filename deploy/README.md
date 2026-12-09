@@ -21,6 +21,7 @@ Contenu du dossier :
 | `nginx/cinematech-app.conf`, `nginx/cinematech-headers.conf` | routes partagées (snippets) et en-têtes de sécurité |
 | `deploy.sh` | installation / mise à jour idempotente |
 | `env.production.example` | modèle de `backend/.env` |
+| `windows/` | dev sous Windows en dual boot : monter le disque des médias en lecture seule via WSL2 ([guide](windows/README.md)) |
 
 Hypothèses de chemins (à adapter dans les fichiers si besoin) : code dans `/opt/cinematech`, vidéos dans `/srv/media/movies` et `/srv/media/series`, données dans `/var/lib/cinematech`, sauvegardes dans `/var/backups/cinematech`.
 
