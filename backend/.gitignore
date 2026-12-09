@@ -9,3 +9,5 @@ venv/
 db.sqlite3
 .pytest_cache/
 .ruff_cache/
+/media_cache/
+db.sqlite3-*

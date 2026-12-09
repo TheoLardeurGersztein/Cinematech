@@ -50,6 +50,9 @@ class Movie(models.Model):
     country_of_origin = models.CharField(max_length=100, null=True, blank=True)
     original_language = models.CharField(max_length=100, null=True, blank=True)
     file_path = models.CharField(max_length=500, unique=True, null=True, blank=True)
+    container = models.CharField(max_length=20, null=True, blank=True, editable=False)
+    video_codec = models.CharField(max_length=30, null=True, blank=True, editable=False)
+    audio_codec = models.CharField(max_length=30, null=True, blank=True, editable=False, help_text="Empty: no audio.")
     added_at = models.DateTimeField(default=timezone.now)
 
     def save(self, *args, **kwargs):
@@ -103,6 +106,9 @@ class Episode(models.Model):
     runtime = models.PositiveIntegerField(null=True, blank=True, help_text="Minutes (TMDB metadata).")
     duration = models.IntegerField(null=True, blank=True, help_text="Seconds, measured on the video file.")
     file_path = models.CharField(max_length=500, unique=True, null=True, blank=True)
+    container = models.CharField(max_length=20, null=True, blank=True, editable=False)
+    video_codec = models.CharField(max_length=30, null=True, blank=True, editable=False)
+    audio_codec = models.CharField(max_length=30, null=True, blank=True, editable=False, help_text="Empty: no audio.")
 
     class Meta:
         ordering = ["series_id", "season_number", "episode_number"]
@@ -114,3 +120,34 @@ class Episode(models.Model):
 
     def __str__(self):
         return f"{self.series.title} - S{self.season_number}E{self.episode_number}"
+
+
+class Subtitle(models.Model):
+    """A WebVTT track of a movie or an episode (exactly one of them), cached under SUBTITLES_CACHE_DIR."""
+
+    SIDECAR = "sidecar"
+    EMBEDDED = "embedded"
+    SOURCES = [(SIDECAR, "Sidecar file"), (EMBEDDED, "Embedded stream")]
+
+    movie = models.ForeignKey(Movie, null=True, blank=True, on_delete=models.CASCADE, related_name="subtitles")
+    episode = models.ForeignKey(Episode, null=True, blank=True, on_delete=models.CASCADE, related_name="subtitles")
+    lang = models.CharField(max_length=12, default="und")
+    label = models.CharField(max_length=100)
+    file_path = models.CharField(max_length=500, help_text="Relative to SUBTITLES_CACHE_DIR.")
+    source = models.CharField(max_length=10, choices=SOURCES, default=SIDECAR)
+    source_ref = models.CharField(max_length=500, blank=True, default="", help_text="Sidecar name or stream:<n>.")
+
+    class Meta:
+        ordering = ["lang", "id"]
+        constraints = [
+            models.CheckConstraint(
+                condition=(
+                    models.Q(movie__isnull=False, episode__isnull=True)
+                    | models.Q(movie__isnull=True, episode__isnull=False)
+                ),
+                name="subtitle_exactly_one_owner",
+            )
+        ]
+
+    def __str__(self):
+        return f"{self.lang} ({self.label}) for {self.movie or self.episode}"

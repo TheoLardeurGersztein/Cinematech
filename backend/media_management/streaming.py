@@ -1,6 +1,6 @@
 """Signed stream URLs and the stream endpoint.
 
-URL: /api/stream/{movie|episode}/{id}/?exp=<unix>&sig=<hex>
+URL: /api/stream/{movie|episode|subtitle}/{id}/?exp=<unix>&sig=<hex>
 The signature is HMAC-SHA256(SECRET_KEY, "kind:id:exp"). No JWT is needed (a <video> tag cannot send
 headers). In dev the file is served here with Range support; with STREAM_USE_X_ACCEL=true Django only
 answers an `X-Accel-Redirect: /_protected/{movies|series}/<path>` header for nginx.
@@ -21,11 +21,12 @@ from django.http import FileResponse, Http404, HttpResponse
 from rest_framework.permissions import AllowAny
 from rest_framework.views import APIView
 
-from .models import Episode, Movie
+from . import subtitles
+from .models import Episode, Movie, Subtitle
 
 logger = logging.getLogger(__name__)
 
-KINDS = ("movie", "episode")
+KINDS = ("movie", "episode", "subtitle")
 RANGE_RE = re.compile(r"^bytes=(\d*)-(\d*)$")
 CHUNK = 1024 * 1024
 
@@ -112,6 +113,8 @@ class StreamView(APIView):
             return HttpResponse(
                 '{"detail": "Invalid or expired signature."}', status=403, content_type="application/json"
             )
+        if kind == "subtitle":
+            return self._subtitle(pk)
         model = Movie if kind == "movie" else Episode
         file_path = model.objects.filter(pk=pk).values_list("file_path", flat=True).first()
         if not file_path:
@@ -135,4 +138,14 @@ class StreamView(APIView):
             return _range_response(path, range_header, content_type)
         response = FileResponse(open(path, "rb"), content_type=content_type)
         response["Accept-Ranges"] = "bytes"
+        return response
+
+    @staticmethod
+    def _subtitle(pk):
+        file_path = Subtitle.objects.filter(pk=pk).values_list("file_path", flat=True).first()
+        path = subtitles.resolve_cached(file_path) if file_path else None
+        if path is None or not path.is_file():
+            raise Http404
+        response = FileResponse(open(path, "rb"), content_type="text/vtt; charset=utf-8")
+        response["Cache-Control"] = "private, max-age=3600"
         return response

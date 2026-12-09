@@ -16,6 +16,7 @@ def _isolation(settings, tmp_path):
     settings.STREAM_USE_X_ACCEL = False
     settings.MEDIA_MOVIES_DIR = tmp_path / "movies"
     settings.MEDIA_SERIES_DIR = tmp_path / "series"
+    settings.SUBTITLES_CACHE_DIR = tmp_path / "subtitles"
     cache.clear()
 
 

@@ -1,4 +1,7 @@
+from datetime import timedelta
+
 import pytest
+from django.utils import timezone
 
 from media_management.models import Movie, Series
 from profiles.models import ProfileEpisode, ProfileMovie
@@ -135,6 +138,9 @@ def test_home_rows(client_a, movie, series, episodes, genres):
     assert home["featured"] is not None
     put(client_a, "movie", movie, {"position": 100})
     put(client_a, "episode", episodes[0], {"completed": True})
+    # Both writes can land in the same clock tick: date the movie activity
+    # explicitly so "most recent first" is deterministic.
+    ProfileMovie.objects.update(updated_at=timezone.now() - timedelta(minutes=5))
     home = client_a.get("/api/home/").data
     assert home["rows"][0]["key"] == "continue_watching"
     items = home["rows"][0]["items"]

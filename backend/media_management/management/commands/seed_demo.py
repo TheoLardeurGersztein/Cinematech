@@ -18,8 +18,8 @@ from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
 from django.utils import timezone
 
-from media_management import library_scan, streaming
-from media_management.models import Episode, Movie, MovieGenre, Series, SeriesGenre
+from media_management import media_info, streaming, subtitles
+from media_management.models import Episode, Movie, MovieGenre, Series, SeriesGenre, Subtitle
 from media_management.tmdb import parse_date
 from profiles.models import Profile, ProfileEpisode, ProfileMovie
 from profiles.services import effective_duration, save_progress
@@ -27,6 +27,7 @@ from profiles.services import effective_duration, save_progress
 FIXTURE = Path(__file__).resolve().parents[2] / "fixtures" / "demo_catalog.json"
 MOVIE_SECONDS = 60
 EPISODE_SECONDS = 40
+SUBTITLED_MOVIES = 2  # the first demo movies and the first episode get a French demo subtitle
 
 USERS = {
     "theo": {"password": "theotheo", "staff": True, "profiles": [("Theo", "violet"), ("Enfants", "vert")]},
@@ -186,7 +187,7 @@ class Command(BaseCommand):
     # --- synthetic media -----------------------------------------------------------------------
     def seed_media(self, catalog):
         jobs = []  # (model instance, kind, relative path, seconds)
-        for movie in Movie.objects.filter(tmdb_id__in=[m["tmdb_id"] for m in catalog["movies"]]):
+        for movie in Movie.objects.filter(tmdb_id__in=[m["tmdb_id"] for m in catalog["movies"]]).order_by("id"):
             year = movie.release_date.year if movie.release_date else "x"
             jobs.append((movie, "movie", f"{slugify(movie.title)}-{year}.mp4", MOVIE_SECONDS))
         episodes = Episode.objects.filter(series__tmdb_id__in=[s["tmdb_id"] for s in catalog["series"]])
@@ -199,14 +200,30 @@ class Command(BaseCommand):
             path = streaming.base_dir(kind) / rel
             if not path.is_file():
                 generate_video(path, seconds, 220 + (index % 12) * 40)
-            return obj, rel, library_scan.probe_duration(path)
+            return obj, rel, media_info.probe(path)
 
         self.stdout.write(f"Generating {len(jobs)} synthetic videos (existing ones are kept)...")
         with ThreadPoolExecutor(max_workers=4) as pool:
             results = list(pool.map(build, enumerate(jobs)))
-        for obj, rel, duration in results:
-            obj.file_path, obj.duration = rel, duration
-            obj.save(update_fields=["file_path", "duration"])
+        for obj, rel, info in results:
+            obj.file_path = rel
+            if info is not None:
+                obj.duration = info.duration
+                obj.container, obj.video_codec, obj.audio_codec = info.container, info.video_codec, info.audio_codec
+            obj.save(update_fields=["file_path", "duration", "container", "video_codec", "audio_codec"])
+        self.seed_subtitles([job[0] for job in jobs if job[1] == "movie"][:SUBTITLED_MOVIES], jobs)
+
+    def seed_subtitles(self, movies, jobs):
+        episodes = [job[0] for job in jobs if job[1] == "episode"][:1]
+        for obj in movies + episodes:
+            seconds = MOVIE_SECONDS if isinstance(obj, Movie) else EPISODE_SECONDS
+            cues = []
+            for number, start in enumerate(range(0, seconds - 3, 4), start=1):
+                cue = f"{number}\n00:00:{start:02d},000 --> 00:00:{start + 3:02d},500\n"
+                cues.append(cue + f"Sous-titre de démonstration n°{number}\n{obj}")
+            vtt = subtitles.srt_to_vtt("\n\n".join(cues))
+            subtitles.store_subtitle(obj, "fr", "Français", Subtitle.SIDECAR, subtitles.DEMO_REF, vtt)
+        self.stdout.write(f"French demo subtitles: {len(movies)} movie(s), {len(episodes)} episode(s).")
 
     # --- progress ------------------------------------------------------------------------------
     def seed_progress(self):

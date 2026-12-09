@@ -37,6 +37,8 @@ class LibraryMovies(ProfileMixin, viewsets.ReadOnlyModelViewSet):
 
     def get_queryset(self):
         queryset = Movie.objects.prefetch_related("genres")
+        if self.action == "retrieve":
+            queryset = queryset.prefetch_related("subtitles")
         profile = self.get_profile(required=False)
         if profile is not None:
             queryset = queryset.prefetch_related(movie_progress_prefetch(profile))
@@ -53,7 +55,7 @@ class LibrarySeries(ProfileMixin, viewsets.ReadOnlyModelViewSet):
         queryset = Series.objects.prefetch_related("genres")
         profile = self.get_profile(required=False)
         if self.action == "retrieve":
-            episodes = Episode.objects.order_by("season_number", "episode_number")
+            episodes = Episode.objects.order_by("season_number", "episode_number").prefetch_related("subtitles")
             if profile is not None:
                 episodes = episodes.prefetch_related(
                     Prefetch(
@@ -90,7 +92,7 @@ class LibraryEpisodes(ProfileMixin, viewsets.GenericViewSet, mixins.RetrieveMode
     filter_backends: list = []
 
     def get_queryset(self):
-        queryset = Episode.objects.select_related("series")
+        queryset = Episode.objects.select_related("series").prefetch_related("subtitles")
         profile = self.get_profile(required=False)
         if profile is not None:
             queryset = queryset.prefetch_related(

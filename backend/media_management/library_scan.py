@@ -1,8 +1,6 @@
 """Library import: video files on disk -> Movie / Series / Episode rows (idempotent)."""
 
 import logging
-import shutil
-import subprocess
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Dict, List, Optional
@@ -12,12 +10,13 @@ from django.db import transaction
 from django.utils import timezone
 from guessit import guessit
 
-from . import tmdb
+from . import media_info, subtitles, tmdb
 from .models import Episode, Movie, MovieGenre, Series, SeriesGenre
 
 logger = logging.getLogger(__name__)
 
 VIDEO_EXTENSIONS = {".mp4", ".mkv", ".avi", ".mov", ".m4v", ".webm", ".wmv", ".mpg", ".mpeg"}
+REMUX_SUFFIX = ".remux.mp4"  # written by `remux_library` next to the original, which is then ignored by the scan
 
 
 @dataclass
@@ -48,31 +47,50 @@ def _is_hidden(path: Path, root: Path) -> bool:
     return any(part.startswith(".") for part in path.relative_to(root).parts)
 
 
+def _has_remux(path: Path) -> bool:
+    return not path.name.endswith(REMUX_SUFFIX) and path.with_name(path.stem + REMUX_SUFFIX).exists()
+
+
 def video_files(root: Path) -> List[Path]:
     if not root.is_dir():
         return []
     return sorted(
-        p for p in root.rglob("*") if p.is_file() and p.suffix.lower() in VIDEO_EXTENSIONS and not _is_hidden(p, root)
+        p
+        for p in root.rglob("*")
+        if p.is_file() and p.suffix.lower() in VIDEO_EXTENSIONS and not _is_hidden(p, root) and not _has_remux(p)
     )
 
 
 def probe_duration(path: Path) -> Optional[int]:
-    """Duration in whole seconds: ffprobe if on PATH, else imageio_ffmpeg. None when unreadable."""
-    ffprobe = shutil.which("ffprobe")
-    try:
-        if ffprobe:
-            out = subprocess.run(
-                [ffprobe, "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(path)],
-                capture_output=True, text=True, timeout=60, check=True,
-            )  # fmt: skip
-            return round(float(out.stdout.strip()))
-        import imageio_ffmpeg
+    """Duration in whole seconds (ffprobe, else ffmpeg -i). None when unreadable."""
+    info = media_info.probe(path)
+    return info.duration if info else None
 
-        _, seconds = imageio_ffmpeg.count_frames_and_secs(str(path))
-        return round(seconds)
-    except (OSError, ValueError, RuntimeError, subprocess.SubprocessError, ImportError) as exc:
-        logger.warning("Cannot read the duration of %s: %s", path, exc)
-        return None
+
+def info_fields(path: Path) -> Dict:
+    """container / video_codec / audio_codec model values for a file (all None when unreadable)."""
+    info = media_info.probe(path)
+    return {
+        "container": info.container if info else None,
+        "video_codec": info.video_codec if info else None,
+        "audio_codec": info.audio_codec if info else None,
+    }
+
+
+def refresh_file_info(obj, path: Path) -> bool:
+    """Fill the missing duration / container / codecs of a Movie or Episode. True when something changed."""
+    fields = []
+    if obj.duration is None:
+        obj.duration = probe_duration(path)
+        fields.append("duration")
+    if obj.container is None:
+        for name, value in info_fields(path).items():
+            setattr(obj, name, value)
+        fields += ["container", "video_codec", "audio_codec"]
+    changed = any(getattr(obj, name) is not None for name in fields)
+    if changed:
+        obj.save(update_fields=fields)
+    return changed
 
 
 def _relative(path: Path, root: Path) -> str:
@@ -112,12 +130,11 @@ def scan_movies(root: Optional[Path] = None, dry_run: bool = False) -> ScanRepor
 def _scan_movie_file(path: Path, rel: str, dry_run: bool, report: ScanReport) -> None:
     known = Movie.objects.filter(file_path=rel).first()
     if known is not None:
-        if known.duration is None and not dry_run:
-            known.duration = probe_duration(path)
-            known.save(update_fields=["duration"])
-            report.updated.append(rel)
-        else:
-            report.already_exists.append(rel)
+        changed = False
+        if not dry_run:
+            changed = refresh_file_info(known, path)
+            subtitles.sync_sidecars(known, path)
+        (report.updated if changed else report.already_exists).append(rel)
         return
     info = guessit(path.name, {"type": "movie"})
     title, year = info.get("title"), info.get("year")
@@ -144,6 +161,7 @@ def _scan_movie_file(path: Path, rel: str, dry_run: bool, report: ScanReport) ->
             runtime=detail["runtime"],
             file_path=rel,
             duration=duration,
+            **info_fields(path),
         )
         if existing is not None:
             for key, value in values.items():
@@ -155,6 +173,7 @@ def _scan_movie_file(path: Path, rel: str, dry_run: bool, report: ScanReport) ->
             movie = Movie.objects.create(added_at=timezone.now(), **values)
             report.added.append(f"{rel} -> {movie.title}")
         movie.genres.set(_ensure_genres(MovieGenre, detail["genre_ids"], detail["genres"]))
+    subtitles.sync_sidecars(movie, path)
 
 
 def scan_series(root: Optional[Path] = None, dry_run: bool = False) -> ScanReport:
@@ -213,7 +232,11 @@ def _scan_series_group(title: str, year: Optional[int], files: List[tuple], dry_
     for path, rel, _, season_number, episode_number in files:
         existing = Episode.objects.filter(file_path=rel).first()
         if existing is not None and existing.duration is not None:
-            report.already_exists.append(rel)
+            if refresh_file_info(existing, path):
+                report.updated.append(rel)
+            else:
+                report.already_exists.append(rel)
+            subtitles.sync_sidecars(existing, path)
             continue
         if season_number not in seasons:
             try:
@@ -234,7 +257,10 @@ def _scan_series_group(title: str, year: Optional[int], files: List[tuple], dry_
         episode.release_date = tmdb.parse_date(meta.get("air_date")) or episode.release_date
         episode.file_path = rel
         episode.duration = probe_duration(path)
+        for name, value in info_fields(path).items():
+            setattr(episode, name, value)
         episode.save()
+        subtitles.sync_sidecars(episode, path)
         (report.added if was_new else report.updated).append(
             f"{rel} -> {series.title} S{season_number}E{episode_number}"
         )

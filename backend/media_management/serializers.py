@@ -2,6 +2,7 @@ from rest_framework import serializers
 
 from profiles.services import effective_duration, progress_payload
 
+from .media_info import browser_compatible
 from .models import Episode, Movie, Series
 from .streaming import stream_url
 
@@ -10,7 +11,30 @@ def _first(items):
     return items[0] if items else None
 
 
-class EpisodeSerializer(serializers.ModelSerializer):
+class FileInfoMixin(serializers.Serializer):
+    """`subtitles` and `playback` (Vague 2) for a Movie or an Episode."""
+
+    subtitles = serializers.SerializerMethodField()
+    playback = serializers.SerializerMethodField()
+
+    def get_subtitles(self, obj):
+        return [
+            {"id": sub.pk, "lang": sub.lang, "label": sub.label, "url": stream_url("subtitle", sub.pk)}
+            for sub in obj.subtitles.all()
+        ]
+
+    def get_playback(self, obj):
+        if not obj.file_path or (obj.container is None and obj.video_codec is None):
+            return None
+        return {
+            "container": obj.container,
+            "video_codec": obj.video_codec,
+            "audio_codec": obj.audio_codec,
+            "browser_compatible": browser_compatible(obj.container, obj.video_codec, obj.audio_codec),
+        }
+
+
+class EpisodeSerializer(FileInfoMixin, serializers.ModelSerializer):
     """Contract `Episode`. Expects an optional `profile_progress` (list or object) on the instance."""
 
     stream_url = serializers.SerializerMethodField()
@@ -18,7 +42,8 @@ class EpisodeSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Episode
-        fields = ["id", "season_number", "episode_number", "title", "overview", "runtime", "stream_url", "progress"]
+        fields = ["id", "season_number", "episode_number", "title", "overview", "runtime", "stream_url", "progress",
+                  "subtitles", "playback"]  # fmt: skip
 
     def get_stream_url(self, obj):
         return stream_url("episode", obj.pk) if obj.file_path else None
@@ -92,12 +117,14 @@ class MovieItemSerializer(_MediaBase):
         return progress_payload(progress, effective_duration(obj.duration, obj.runtime))
 
 
-class MovieDetailSerializer(MovieItemSerializer):
+class MovieDetailSerializer(FileInfoMixin, MovieItemSerializer):
     overview = serializers.CharField(source="synopsis", read_only=True, default="")
     stream_url = serializers.SerializerMethodField()
 
     class Meta(MovieItemSerializer.Meta):
-        fields = MovieItemSerializer.Meta.fields + ["overview", "release_date", "original_language", "stream_url"]
+        fields = MovieItemSerializer.Meta.fields + [
+            "overview", "release_date", "original_language", "stream_url", "subtitles", "playback",
+        ]  # fmt: skip
 
     def get_stream_url(self, obj):
         return stream_url("movie", obj.pk) if obj.file_path else None

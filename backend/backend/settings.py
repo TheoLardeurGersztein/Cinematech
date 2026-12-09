@@ -105,6 +105,8 @@ DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.sqlite3",
         "NAME": os.environ.get("DATABASE_PATH") or BASE_DIR / "db.sqlite3",
+        # Seconds to wait on a locked database. WAL + busy_timeout PRAGMAs: see media_management/apps.py.
+        "OPTIONS": {"timeout": 20},
     }
 }
 
@@ -116,7 +118,7 @@ AUTH_PASSWORD_VALIDATORS = [
 ]
 
 STATIC_URL = "static/"
-STATIC_ROOT = BASE_DIR / "staticfiles"
+STATIC_ROOT = Path(os.environ.get("DJANGO_STATIC_ROOT") or BASE_DIR / "staticfiles")  # `collectstatic` target
 
 LANGUAGE_CODE = "en-us"
 TIME_ZONE = "UTC"
@@ -134,5 +136,33 @@ MEDIA_MOVIES_DIR = Path(os.environ.get("MEDIA_MOVIES_DIR") or BASE_DIR / "demo_m
 MEDIA_SERIES_DIR = Path(os.environ.get("MEDIA_SERIES_DIR") or BASE_DIR / "demo_media" / "series")
 STREAM_USE_X_ACCEL = env_bool("STREAM_USE_X_ACCEL", False)
 STREAM_URL_TTL = int(os.environ.get("STREAM_URL_TTL") or 6 * 3600)
+# WebVTT files converted from sidecar .srt/.vtt or extracted from the videos (regenerable, not versioned).
+SUBTITLES_CACHE_DIR = Path(os.environ.get("SUBTITLES_CACHE_DIR") or BASE_DIR / "media_cache" / "subtitles")
 
 CACHES = {"default": {"BACKEND": "django.core.cache.backends.locmem.LocMemCache"}}
+
+# --- Logging ------------------------------------------------------------------
+LOG_LEVEL = os.environ.get("DJANGO_LOG_LEVEL", "INFO").upper()
+LOGGING = {
+    "version": 1,
+    "disable_existing_loggers": False,
+    "formatters": {"plain": {"format": "%(asctime)s %(levelname)s %(name)s: %(message)s"}},
+    "handlers": {"console": {"class": "logging.StreamHandler", "formatter": "plain"}},
+    "root": {"handlers": ["console"], "level": LOG_LEVEL},
+    "loggers": {"django.utils.autoreload": {"level": "WARNING"}},
+}
+
+# --- Production hardening (behind nginx, see deploy/) ---------------------------
+# DJANGO_HTTPS=true when users reach the site over https (e.g. `tailscale cert`): enables secure cookies and
+# the HTTP->HTTPS redirect. nginx must send `X-Forwarded-Proto`. On a plain-http LAN leave it false.
+if not DEBUG:
+    SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+    CSRF_TRUSTED_ORIGINS = env_list("DJANGO_CSRF_TRUSTED_ORIGINS")  # e.g. https://cinema.tailnet.ts.net
+    HTTPS = env_bool("DJANGO_HTTPS", False)
+    SESSION_COOKIE_SECURE = CSRF_COOKIE_SECURE = HTTPS
+    SECURE_SSL_REDIRECT = HTTPS
+    SECURE_HSTS_SECONDS = int(os.environ.get("DJANGO_HSTS_SECONDS") or 0)
+    SECURE_HSTS_INCLUDE_SUBDOMAINS = False
+    SECURE_CONTENT_TYPE_NOSNIFF = True
+    SECURE_REFERRER_POLICY = "same-origin"
+    X_FRAME_OPTIONS = "DENY"

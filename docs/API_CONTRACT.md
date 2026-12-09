@@ -144,6 +144,18 @@ Les `stream_url` sont générées par les serializers ; le front ne construit ja
 
 `DJANGO_SECRET_KEY`, `DJANGO_DEBUG`, `DJANGO_ALLOWED_HOSTS`, `CORS_ALLOWED_ORIGINS`, `DATABASE_PATH`, `TMDB_READ_TOKEN`, `TMDB_LANGUAGE`, `MEDIA_MOVIES_DIR`, `MEDIA_SERIES_DIR`, `STREAM_USE_X_ACCEL`, `STREAM_URL_TTL`. Documentées dans `backend/.env.example`.
 
-## Plus tard (vagues 2–3, non implémenté en vague 1)
+## Vague 2 : sous-titres et format vidéo
 
-Ma liste, j'aime / je n'aime pas, tier list, tirage aléatoire, statistiques, sous-titres, téléchargements.
+`MovieDetail` et `Episode` (y compris dans `SeriesDetail.seasons[].episodes[]` et `/api/library/episodes/{id}/`) gagnent :
+
+```jsonc
+"subtitles": [ { "id": 7, "lang": "fr", "label": "Français", "url": "/api/stream/subtitle/7/?exp=...&sig=..." } ],
+"playback": { "container": "mp4", "video_codec": "h264", "audio_codec": "aac", "browser_compatible": true } | null
+```
+- `url` : fichier **WebVTT** signé (même mécanisme que les vidéos, `kind = subtitle`), `Content-Type: text/vtt`.
+- `browser_compatible` : `true` si conteneur mp4/webm/mkv + vidéo h264/vp9/av1 + audio aac/mp3/opus/vorbis ; `null` si inconnu (fichier non analysé).
+- Le front propose les sous-titres dans le lecteur (désactivés par défaut, dernier choix mémorisé par profil côté navigateur) et affiche un avertissement discret si `browser_compatible === false`.
+
+## Plus tard (vague 3)
+
+Ma liste, j'aime / je n'aime pas, tier list, tirage aléatoire, statistiques, téléchargements.

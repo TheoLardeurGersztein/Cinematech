@@ -9,3 +9,4 @@ django-filter
 python-dotenv
 requests
 guessit
+gunicorn
