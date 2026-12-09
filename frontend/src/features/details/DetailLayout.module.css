@@ -1,0 +1,60 @@
+.page {
+  padding-bottom: var(--space-4);
+}
+
+.hero {
+  background-color: var(--color-surface);
+  background-size: cover;
+  background-position: center top;
+}
+
+.heroInner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-3);
+  background: rgba(17, 17, 17, 0.82);
+}
+
+.poster {
+  width: 240px;
+  max-width: 100%;
+  aspect-ratio: var(--card-ratio);
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-panel);
+}
+
+.noPoster {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-input);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.info {
+  flex: 1;
+  min-width: 260px;
+}
+
+.title {
+  margin: 0;
+  font-size: 2rem;
+}
+
+.meta {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.heading {
+  padding-left: 0;
+}
+
+.overview {
+  font-size: var(--font-size-sm);
+  line-height: 1.5;
+  max-width: 800px;
+}

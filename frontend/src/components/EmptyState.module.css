@@ -1,0 +1,12 @@
+.state {
+  max-width: 600px;
+  margin: var(--space-4) auto;
+  padding: var(--space-3);
+  text-align: center;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.state h2 {
+  padding: 0;
+}

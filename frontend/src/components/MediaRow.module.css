@@ -1,0 +1,74 @@
+.row {
+  width: 100%;
+}
+
+.wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.scroller {
+  display: flex;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.scroller::-webkit-scrollbar {
+  display: none;
+}
+
+.arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  margin: 0;
+  padding: 0;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: var(--radius-pill);
+  background-color: rgba(211, 211, 211, 0.8);
+  z-index: 1;
+}
+
+.arrow:hover:not(:disabled) {
+  background-color: rgba(211, 211, 211, 1);
+}
+
+.arrow::before {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border: 2px solid black;
+  border-top: none;
+  border-right: none;
+}
+
+.left {
+  left: var(--space-2);
+}
+
+.left::before {
+  transform: rotate(45deg);
+}
+
+.right {
+  right: var(--space-2);
+}
+
+.right::before {
+  transform: rotate(-135deg);
+}
+
+@media only screen and (max-width: 600px) {
+  .arrow {
+    display: none;
+  }
+}

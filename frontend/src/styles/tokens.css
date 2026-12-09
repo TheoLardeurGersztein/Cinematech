@@ -1,0 +1,52 @@
+:root {
+  /* Colors (extracted from the original stylesheets) */
+  --color-bg: #111;
+  --color-surface: #1e1e1e;
+  --color-surface-raised: #222;
+  --color-surface-loading: #1a1a1a;
+  --color-input: #333;
+  --color-text: #fff;
+  --color-text-muted: #888;
+  --color-primary: purple;
+  --color-primary-hover: darkviolet;
+  --color-accent: #bb86fc;
+  --color-accent-hover: #9c4dcc;
+  --color-heading-1: #9c27b0;
+  --color-heading-2: #ad72b7;
+  --color-danger: #ff6f61;
+  --color-scrollbar-thumb: #39204d;
+  --color-scrollbar-thumb-hover: #512f70;
+  --color-overlay: rgba(0, 0, 0, 0.8);
+
+  /* Spacing */
+  --space-1: 5px;
+  --space-2: 10px;
+  --space-3: 20px;
+  --space-4: 30px;
+
+  /* Radius */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-pill: 50%;
+
+  /* Typography */
+  --font-family: Arial, sans-serif;
+  --font-size-base: 1.25rem;
+  --font-size-sm: 1rem;
+  --font-size-h1: 26px;
+  --font-size-h2: 1.8rem;
+
+  /* Layout */
+  --header-height: 71px;
+  --card-width: 200px;
+  --card-ratio: 2 / 3;
+  --shadow-card: 0 2px 4px rgba(0, 0, 0, 0.1);
+  --shadow-panel: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+@media only screen and (max-width: 600px) {
+  :root {
+    --font-size-h1: 20px;
+    --card-width: 100px;
+  }
+}

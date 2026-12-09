@@ -1,0 +1,67 @@
+.header {
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: var(--color-surface-raised);
+  padding: var(--space-2);
+  font-size: var(--font-size-sm);
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 500;
+}
+
+.left,
+.right {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  text-decoration: none;
+  color: var(--color-text);
+}
+
+.link:hover,
+.active {
+  color: var(--color-accent);
+}
+
+.logo {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+.profileButton {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  background: transparent;
+  padding: 0;
+}
+
+.profileButton:hover:not(:disabled) {
+  background: transparent;
+  color: var(--color-accent);
+}
+
+.main {
+  padding-top: var(--header-height);
+}
+
+@media only screen and (max-width: 600px) {
+  .left {
+    gap: var(--space-2);
+  }
+
+  .profileButton span {
+    display: none;
+  }
+}

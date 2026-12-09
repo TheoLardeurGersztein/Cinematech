@@ -1,0 +1,63 @@
+.seasons {
+  padding: 0 var(--space-3);
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.episode {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  font-size: var(--font-size-sm);
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  flex: 1;
+}
+
+.text p {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+.bar {
+  height: 4px;
+  background: var(--color-input);
+}
+
+.fill {
+  height: 100%;
+  background: var(--color-accent);
+}
+
+.play {
+  padding: var(--space-1) var(--space-3);
+  border-radius: 5px;
+  background: var(--color-primary);
+  color: var(--color-text);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.play:hover {
+  background: var(--color-primary-hover);
+}
+
+.unavailable {
+  color: var(--color-danger);
+  white-space: nowrap;
+}

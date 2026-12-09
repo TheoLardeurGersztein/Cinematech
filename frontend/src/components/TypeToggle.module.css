@@ -1,0 +1,14 @@
+.toggle {
+  display: flex;
+  justify-content: center;
+  padding: var(--space-2);
+}
+
+.tab {
+  background-color: var(--color-input);
+}
+
+.active,
+.active:hover:not(:disabled) {
+  background-color: var(--color-primary);
+}

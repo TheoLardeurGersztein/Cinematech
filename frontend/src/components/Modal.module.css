@@ -1,0 +1,35 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-overlay);
+}
+
+.dialog {
+  position: relative;
+  min-width: 280px;
+  max-width: 90vw;
+  padding: 2em;
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-panel);
+}
+
+.title {
+  margin: 0 0 1em;
+  padding: 0;
+  color: var(--color-accent);
+}
+
+.close {
+  position: absolute;
+  top: 0;
+  right: 0;
+  margin: var(--space-1);
+  padding: 0 var(--space-2);
+  background: transparent;
+  font-size: 1.5rem;
+}
