@@ -1,50 +1,73 @@
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import { useQuery } from "@tanstack/react-query";
 import { getHome } from "../../api/home";
+import { getLibraryItem } from "../../api/library";
 import EmptyState from "../../components/EmptyState";
-import { mediaPath } from "../../components/MediaCard";
+import { InfoIcon, PlayIcon } from "../../components/Icons";
 import MediaRow from "../../components/MediaRow";
+import ProgressBar from "../../components/ProgressBar";
 import QueryError from "../../components/QueryError";
-import { SkeletonRow } from "../../components/Skeleton";
+import { SkeletonHero } from "../../components/Skeleton";
 import { useProfile } from "../../context/ProfileContext";
+import { isStarted, mediaPath, metaLine, playPath, progressPercent } from "../../lib/media";
 import { t } from "../../i18n";
 import styles from "./HomePage.module.css";
+
+export { playPath };
 
 export function rowLabel(row) {
   return t(`home.rows.${row.key}`, { name: row.genre?.name });
 }
 
-/** Where the "Lecture" button of a library item leads (null if nothing playable is known). */
-export function playPath(media) {
-  if (media.media_type === "series") {
-    const ep = media.next_episode;
-    return ep ? `/watch/episode/${ep.id}?series=${media.id}` : null;
-  }
-  return `/watch/movie/${media.id}`;
-}
-
 function Featured({ media }) {
   const play = playPath(media);
-  const started = Boolean(media.progress?.position || media.next_episode?.progress?.position);
+  const started = isStarted(media);
+  const percent = progressPercent(media);
+  // The list item has no synopsis: fetch it from the detail endpoint (cached with the detail page).
+  const detail = useQuery({
+    queryKey: ["library-item", media.media_type, String(media.id), "featured"],
+    queryFn: () => getLibraryItem(media.media_type, media.id),
+    enabled: !media.overview && media.id != null,
+    staleTime: 5 * 60_000,
+  });
+  const overview = media.overview || detail.data?.overview || "";
+  const ep = media.next_episode;
+
   return (
     <section
       className={styles.featured}
       style={media.backdrop ? { backgroundImage: `url(${media.backdrop})` } : undefined}
+      aria-label={media.title}
     >
-      <div className={styles.featuredInfo}>
-        <h1 className={styles.featuredTitle}>{media.title}</h1>
-        <p className={styles.meta}>
-          {[media.year, ...(media.genres || []).slice(0, 3)].filter(Boolean).join(" · ")}
-        </p>
-        <div>
-          {play && (
-            <Link to={play} className={styles.cta}>
-              {started ? t("home.resume") : t("home.play")}
-            </Link>
+      <div className={styles.scrim}>
+        <div className={styles.info}>
+          <h1 className={styles.title}>{media.title}</h1>
+          <p className={styles.meta}>
+            {metaLine([
+              media.year,
+              media.runtime && t("common.minutes", { n: media.runtime }),
+              ...(media.genres || []).slice(0, 3),
+              ep && `S${ep.season_number}E${ep.episode_number}`,
+            ])}
+          </p>
+          {overview && <p className={styles.overview}>{overview}</p>}
+          {percent > 0 && (
+            <div className={styles.progress}>
+              <ProgressBar percent={percent} />
+            </div>
           )}
-          <Link to={mediaPath(media)} className={`${styles.cta} ${styles.secondary}`}>
-            {t("home.details")}
-          </Link>
+          <div className={styles.actions}>
+            {play && (
+              <Link to={play} className="btn btn-light btn-lg">
+                <PlayIcon />
+                {started ? t("home.resume") : t("home.play")}
+              </Link>
+            )}
+            <Link to={mediaPath(media)} className="btn btn-glass btn-lg">
+              <InfoIcon />
+              {t("home.details")}
+            </Link>
+          </div>
         </div>
       </div>
     </section>
@@ -55,7 +78,7 @@ export default function HomePage() {
   const { profileId } = useProfile();
   const query = useQuery({ queryKey: ["home", profileId], queryFn: getHome });
 
-  if (query.isPending) return <SkeletonRow />;
+  if (query.isPending) return <SkeletonHero />;
   if (query.isError) return <QueryError query={query} />;
 
   const featured = query.data?.featured ?? null;
@@ -63,15 +86,17 @@ export default function HomePage() {
   if (!featured && rows.length === 0) return <EmptyState>{t("home.empty")}</EmptyState>;
 
   return (
-    <div>
+    <div className={featured ? styles.page : `${styles.page} ${styles.noHero}`}>
       {featured && <Featured media={featured} />}
-      {rows.map((row) => (
-        <MediaRow
-          key={`${row.key}-${row.genre?.id ?? ""}`}
-          title={rowLabel(row)}
-          items={row.items}
-        />
-      ))}
+      <div className={featured ? styles.rows : undefined}>
+        {rows.map((row) => (
+          <MediaRow
+            key={`${row.key}-${row.genre?.id ?? ""}`}
+            title={rowLabel(row)}
+            items={row.items}
+          />
+        ))}
+      </div>
     </div>
   );
 }

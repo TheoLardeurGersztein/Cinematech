@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Navigate, useLocation, useNavigate } from "react-router-dom";
+import { Navigate, useLocation, useNavigate } from "react-router";
 import { useAuth } from "../../context/AuthContext";
 import { t } from "../../i18n";
 import styles from "./LoginPage.module.css";
@@ -32,6 +32,7 @@ export default function LoginPage() {
   return (
     <div className={styles.container}>
       <form className={styles.card} onSubmit={handleSubmit}>
+        <p className={styles.brand}>Cinematech</p>
         <h2>{t("auth.title")}</h2>
         <input
           className={styles.input}

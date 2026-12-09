@@ -1,5 +1,4 @@
-import { useEffect, useState } from "react";
-import { useSearchParams } from "react-router-dom";
+import { useSearchParams } from "react-router";
 import { useInfiniteQuery, useQuery } from "@tanstack/react-query";
 import { listGenres, listLibrary } from "../../api/library";
 import EmptyState from "../../components/EmptyState";
@@ -8,7 +7,7 @@ import QueryError from "../../components/QueryError";
 import { SkeletonRow } from "../../components/Skeleton";
 import TypeToggle from "../../components/TypeToggle";
 import { useProfile } from "../../context/ProfileContext";
-import { useDebounced } from "../../hooks/useDebounced";
+import { useUrlText } from "../../hooks/useUrlText";
 import { t } from "../../i18n";
 import styles from "./LibraryPage.module.css";
 
@@ -35,17 +34,7 @@ export default function LibraryPage() {
     setParams(next, { replace: true });
   };
 
-  const [text, setText] = useState(search);
-  const debounced = useDebounced(text.trim(), 300);
-  useEffect(() => {
-    if (debounced !== search) {
-      const next = new URLSearchParams(params);
-      if (debounced) next.set("q", debounced);
-      else next.delete("q");
-      setParams(next, { replace: true });
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- only react to the debounced text
-  }, [debounced]);
+  const [text, setText] = useUrlText(search, (value) => update({ q: value }), 300);
 
   const genres = useQuery({
     queryKey: ["genres", type],
@@ -71,8 +60,10 @@ export default function LibraryPage() {
 
   return (
     <div>
+      <h1 className="page-title">{t("library.title")}</h1>
       <TypeToggle
         value={type}
+        align="start"
         onChange={(next) => update({ type: next === "series" ? "series" : "", genre: "" })}
         options={[
           { value: "movie", label: t("common.movies") },

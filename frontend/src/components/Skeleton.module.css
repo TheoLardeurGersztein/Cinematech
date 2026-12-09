@@ -2,7 +2,7 @@
   background: linear-gradient(
     90deg,
     var(--color-surface) 25%,
-    var(--color-input) 50%,
+    var(--color-surface-raised) 50%,
     var(--color-surface) 75%
   );
   background-size: 200% 100%;
@@ -12,8 +12,8 @@
 
 .row {
   display: flex;
-  gap: var(--space-2);
-  padding: var(--space-3);
+  gap: var(--space-3);
+  padding: var(--space-3) var(--page-gutter);
   overflow: hidden;
 }
 
@@ -21,6 +21,12 @@
   flex-shrink: 0;
   width: var(--card-width);
   aspect-ratio: var(--card-ratio);
+}
+
+.hero {
+  width: 100%;
+  height: min(70vh, 560px);
+  border-radius: 0;
 }
 
 @keyframes shimmer {

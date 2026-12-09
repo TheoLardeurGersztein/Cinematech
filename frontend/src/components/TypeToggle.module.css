@@ -1,14 +1,30 @@
 .toggle {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
-  padding: var(--space-2);
+  gap: var(--space-2);
+  padding: var(--space-3) var(--page-gutter);
+}
+
+.start {
+  justify-content: flex-start;
+}
+
+.inline {
+  justify-content: flex-start;
+  padding: 0;
 }
 
 .tab {
-  background-color: var(--color-input);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface-raised);
+  color: var(--color-text-soft);
+  border-color: var(--color-border);
+  padding: 0.45em 1.2em;
 }
 
 .active,
 .active:hover:not(:disabled) {
-  background-color: var(--color-primary);
+  background-color: var(--color-text);
+  color: #111;
 }

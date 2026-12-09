@@ -1,48 +1,51 @@
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
+import { episodeBadge, mediaPath, metaLine, playPath, progressPercent } from "../lib/media";
 import { t } from "../i18n";
+import { PlayIcon } from "./Icons";
+import ProgressBar from "./ProgressBar";
 import styles from "./MediaCard.module.css";
 
-/**
- * Route of a media object, decided by its `media_type` (never by guessing from other fields).
- * Library items (have an `id`) open the library page; TMDB items open the TMDB page.
- */
-export function mediaPath(media) {
-  if (!media) return "/";
-  const isSeries = media.media_type === "series" || media.media_type === "tv";
-  const isTmdbOnly = media.id == null || "library_id" in media;
-  if (isTmdbOnly) return `/tmdb/${isSeries ? "tv" : "movie"}/${media.tmdb_id}`;
-  return `/${isSeries ? "series" : "movie"}/${media.id}`;
-}
-
-function progressPercent(media) {
-  const progress = media.progress ?? media.next_episode?.progress ?? null;
-  const percent = progress?.completed ? 100 : progress?.percent;
-  return percent > 0 ? Math.min(100, percent) : 0;
-}
+// Re-exported for existing imports.
+export { mediaPath };
 
 export default function MediaCard({ media }) {
   const percent = progressPercent(media);
+  const badge = episodeBadge(media);
+  const play = playPath(media);
+  const info = metaLine([
+    media.year,
+    media.runtime && t("common.minutes", { n: media.runtime }),
+    media.media_type === "series" || media.media_type === "tv" ? t("common.series") : null,
+  ]);
+
   return (
-    <Link to={mediaPath(media)} className={styles.card} title={media.title}>
-      {media.poster ? (
-        <img className={styles.poster} src={media.poster} alt={media.title} loading="lazy" />
-      ) : (
-        <div className={styles.placeholder}>
-          <span>{media.title}</span>
-          <small>{t("common.noPoster")}</small>
+    <div className={styles.card}>
+      <Link
+        to={mediaPath(media)}
+        className={styles.cover}
+        data-card-cover=""
+        aria-label={media.title}
+      >
+        {media.poster ? (
+          <img className={styles.poster} src={media.poster} alt="" loading="lazy" />
+        ) : (
+          <div className={styles.placeholder}>
+            <span className={styles.placeholderTitle}>{media.title}</span>
+            <small>{t("common.noPoster")}</small>
+          </div>
+        )}
+        {badge && <span className={styles.badge}>{badge}</span>}
+        <div className={styles.overlay} aria-hidden="true">
+          <strong className={styles.title}>{media.title}</strong>
+          {info && <span className={styles.info}>{info}</span>}
         </div>
+        <ProgressBar percent={percent} overlay />
+      </Link>
+      {play && (
+        <Link to={play} className={styles.play} aria-label={`${t("home.play")} : ${media.title}`}>
+          <PlayIcon />
+        </Link>
       )}
-      {percent > 0 && (
-        <div
-          className={styles.progress}
-          role="progressbar"
-          aria-valuenow={percent}
-          aria-valuemin={0}
-          aria-valuemax={100}
-        >
-          <div className={styles.progressFill} style={{ width: `${percent}%` }} />
-        </div>
-      )}
-    </Link>
+    </div>
   );
 }

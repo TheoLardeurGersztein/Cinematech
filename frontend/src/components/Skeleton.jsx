@@ -21,4 +21,20 @@ export function SkeletonRow({ count = 8 }) {
   );
 }
 
+/** Full-bleed placeholder for pages that start with a hero (home, details), with rows below. */
+export function SkeletonHero({ rows = 1 }) {
+  return (
+    <div role="status" aria-label={t("common.loading")}>
+      <Skeleton className={styles.hero} />
+      {Array.from({ length: rows }, (_, i) => (
+        <div key={i} className={styles.row}>
+          {Array.from({ length: 8 }, (_, j) => (
+            <Skeleton key={j} className={styles.card} />
+          ))}
+        </div>
+      ))}
+    </div>
+  );
+}
+
 export default Skeleton;

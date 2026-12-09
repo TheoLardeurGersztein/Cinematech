@@ -1,6 +1,6 @@
 import { screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { Route, Routes } from "react-router-dom";
+import { Route, Routes } from "react-router";
 import { describe, expect, it, vi } from "vitest";
 import { login } from "../../api/account";
 import { renderWithProviders } from "../../test/utils";

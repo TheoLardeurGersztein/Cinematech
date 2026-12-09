@@ -1,4 +1,4 @@
-import { useSearchParams } from "react-router-dom";
+import { useSearchParams } from "react-router";
 import { useQuery } from "@tanstack/react-query";
 import { getDiscoverRows } from "../../api/tmdb";
 import EmptyState from "../../components/EmptyState";
@@ -21,7 +21,9 @@ export default function DiscoverPage() {
 
   return (
     <div>
+      <h1 className="page-title">{t("discover.title")}</h1>
       <TypeToggle
+        align="start"
         value={type}
         onChange={(next) => setParams({ type: next }, { replace: true })}
         options={[

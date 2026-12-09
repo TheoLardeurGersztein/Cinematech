@@ -1,45 +1,99 @@
+.noHero {
+  padding-top: var(--header-height);
+}
+
 .featured {
-  min-height: 360px;
+  position: relative;
+  min-height: clamp(420px, 70vh, 660px);
   display: flex;
   align-items: flex-end;
   background-color: var(--color-surface);
   background-size: cover;
-  background-position: center top;
+  background-position: center 20%;
 }
 
-.featuredInfo {
+/* Two overlapping gradients: bottom fade into the page + left shade behind the text,
+   so the text is readable on any backdrop (even a white one). */
+.scrim {
   width: 100%;
-  padding: var(--space-4) var(--space-3);
-  background: linear-gradient(to top, var(--color-bg) 10%, transparent);
+  min-height: inherit;
+  display: flex;
+  align-items: flex-end;
+  padding: calc(var(--header-height) + var(--space-5)) var(--page-gutter) var(--space-6);
+  background: var(--gradient-side), var(--gradient-scrim);
 }
 
-.featuredTitle {
+.info {
+  max-width: 640px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+}
+
+.title {
   margin: 0;
-  font-size: 2.2rem;
+  font-size: var(--fs-hero);
+  font-weight: 800;
   color: var(--color-text);
 }
 
 .meta {
-  margin: var(--space-2) 0;
-  font-size: var(--font-size-sm);
-  color: var(--color-text-muted);
+  margin: 0;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--color-text-soft);
 }
 
-.cta {
-  display: inline-block;
-  margin: var(--space-1);
-  padding: var(--space-2) var(--space-3);
-  border-radius: 5px;
-  background-color: var(--color-primary);
+.overview {
+  margin: 0;
+  font-size: var(--fs-base);
   color: var(--color-text);
-  font-size: 16px;
-  text-decoration: none;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
-.cta:hover {
-  background-color: var(--color-primary-hover);
+.progress {
+  max-width: 260px;
 }
 
-.secondary {
-  background-color: var(--color-input);
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  text-shadow: none;
+}
+
+/* Rows slide slightly over the bottom of the banner. */
+.rows {
+  position: relative;
+  margin-top: calc(var(--space-5) * -1);
+  padding-bottom: var(--space-5);
+}
+
+@media only screen and (max-width: 767px) {
+  .featured {
+    min-height: min(78vh, 560px);
+    background-position: center top;
+  }
+
+  .scrim {
+    padding-bottom: var(--space-5);
+    background: var(--gradient-scrim);
+  }
+
+  .overview {
+    -webkit-line-clamp: 2;
+    font-size: var(--fs-sm);
+  }
+
+  .actions .btn {
+    flex: 1;
+  }
+
+  .rows {
+    margin-top: 0;
+  }
 }

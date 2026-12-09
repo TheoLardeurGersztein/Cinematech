@@ -1,5 +1,19 @@
 .seasons {
-  padding: 0 var(--space-3);
+  padding-top: var(--space-3);
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.title {
+  margin: var(--space-3) 0;
+  padding: 0;
+  font-size: var(--fs-lg);
 }
 
 .list {
@@ -14,12 +28,20 @@
 .episode {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: var(--space-3);
-  padding: var(--space-2) var(--space-3);
+  padding: var(--space-3);
   border-radius: var(--radius-md);
   background: var(--color-surface);
-  font-size: var(--font-size-sm);
+  border: 1px solid var(--color-border);
+  font-size: var(--fs-sm);
+}
+
+.number {
+  flex: 0 0 2rem;
+  text-align: center;
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  color: var(--color-text-muted);
 }
 
 .text {
@@ -27,37 +49,53 @@
   flex-direction: column;
   gap: var(--space-1);
   flex: 1;
+  min-width: 0;
 }
 
-.text p {
-  margin: 0;
+.epTitle {
+  font-size: var(--fs-base);
+}
+
+.sub {
   color: var(--color-text-muted);
 }
 
-.bar {
-  height: 4px;
-  background: var(--color-input);
+.seen {
+  color: var(--color-success);
 }
 
-.fill {
-  height: 100%;
-  background: var(--color-accent);
+.overview {
+  margin: 0;
+  color: var(--color-text-soft);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
-.play {
-  padding: var(--space-1) var(--space-3);
-  border-radius: 5px;
-  background: var(--color-primary);
-  color: var(--color-text);
-  text-decoration: none;
-  white-space: nowrap;
-}
-
-.play:hover {
-  background: var(--color-primary-hover);
+.buttons {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
 }
 
 .unavailable {
   color: var(--color-danger);
   white-space: nowrap;
+}
+
+@media only screen and (max-width: 767px) {
+  .episode {
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-3);
+  }
+
+  .number {
+    flex-basis: 1.5rem;
+  }
+
+  .buttons {
+    flex-basis: 100%;
+    justify-content: flex-end;
+  }
 }

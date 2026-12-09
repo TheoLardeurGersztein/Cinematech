@@ -1,6 +1,11 @@
 .wrapper {
+  position: relative;
   width: 100%;
-  max-width: 1280px;
-  margin: 0 auto;
+  height: 100%;
   background: #000;
+}
+
+.player {
+  position: absolute;
+  inset: 0;
 }
