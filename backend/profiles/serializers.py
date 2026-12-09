@@ -1,42 +1,31 @@
 from rest_framework import serializers
-from .models import Profile, ProfileMovie, ProfileEpisode, ContinueWatchingList, ProfileSeries
+
+from .models import Profile
 
 
 class ProfileSerializer(serializers.ModelSerializer):
     class Meta:
         model = Profile
-        fields = '__all__'
+        fields = ["id", "name", "avatar"]
+        extra_kwargs = {"name": {"max_length": 50}}
+
+    def validate_name(self, value):
+        value = value.strip()
+        if not value:
+            raise serializers.ValidationError("This field may not be blank.")
+        others = Profile.objects.filter(user=self.context["request"].user, name__iexact=value)
+        if self.instance is not None:
+            others = others.exclude(pk=self.instance.pk)
+        if others.exists():
+            raise serializers.ValidationError("You already have a profile with this name.")
+        return value
 
 
-class ProfileMovieSerializer(serializers.ModelSerializer):
-    class Meta:
-        model = ProfileMovie
-        fields = '__all__'
+class ProgressInputSerializer(serializers.Serializer):
+    position = serializers.FloatField(required=False, min_value=0)
+    completed = serializers.BooleanField(required=False)
 
-
-class ProfileSeriesSerializer(serializers.ModelSerializer):
-    class Meta:
-        model = ProfileSeries
-        fields = ['profile','series','liked','current_episode','current_season']
-        def current_episode(self, obj):
-            return obj.current_episode()
-        def current_season(self, obj):
-            return obj.episode()
-
-
-class ProfileEpisodeSerializer(serializers.ModelSerializer):
-    class Meta:
-        model = ProfileEpisode
-        fields = '__all__'
-        fields = ['profile','episode','watched_time','watched']
-
-        def watched(self, obj):
-            return obj.watched()
-
-
-class ContinueWatchingSerializer(serializers.ModelSerializer):
-    class Meta:
-        model = ContinueWatchingList
-        fields = '__all__'
-
-
+    def validate(self, attrs):
+        if "position" not in attrs and "completed" not in attrs:
+            raise serializers.ValidationError("Provide position and/or completed.")
+        return attrs

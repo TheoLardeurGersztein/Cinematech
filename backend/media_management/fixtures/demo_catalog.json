@@ -1,0 +1,818 @@
+{
+ "genres": {
+  "movie": [
+   {
+    "id": 28,
+    "name": "Action"
+   },
+   {
+    "id": 12,
+    "name": "Aventure"
+   },
+   {
+    "id": 16,
+    "name": "Animation"
+   },
+   {
+    "id": 35,
+    "name": "Comédie"
+   },
+   {
+    "id": 80,
+    "name": "Crime"
+   },
+   {
+    "id": 99,
+    "name": "Documentaire"
+   },
+   {
+    "id": 18,
+    "name": "Drame"
+   },
+   {
+    "id": 10751,
+    "name": "Familial"
+   },
+   {
+    "id": 14,
+    "name": "Fantastique"
+   },
+   {
+    "id": 36,
+    "name": "Histoire"
+   },
+   {
+    "id": 27,
+    "name": "Horreur"
+   },
+   {
+    "id": 10402,
+    "name": "Musique"
+   },
+   {
+    "id": 9648,
+    "name": "Mystère"
+   },
+   {
+    "id": 10749,
+    "name": "Romance"
+   },
+   {
+    "id": 878,
+    "name": "Science-Fiction"
+   },
+   {
+    "id": 10770,
+    "name": "Téléfilm"
+   },
+   {
+    "id": 53,
+    "name": "Thriller"
+   },
+   {
+    "id": 10752,
+    "name": "Guerre"
+   },
+   {
+    "id": 37,
+    "name": "Western"
+   }
+  ],
+  "tv": [
+   {
+    "id": 10759,
+    "name": "Action & Adventure"
+   },
+   {
+    "id": 16,
+    "name": "Animation"
+   },
+   {
+    "id": 35,
+    "name": "Comédie"
+   },
+   {
+    "id": 80,
+    "name": "Crime"
+   },
+   {
+    "id": 99,
+    "name": "Documentaire"
+   },
+   {
+    "id": 18,
+    "name": "Drame"
+   },
+   {
+    "id": 10751,
+    "name": "Familial"
+   },
+   {
+    "id": 10762,
+    "name": "Kids"
+   },
+   {
+    "id": 9648,
+    "name": "Mystère"
+   },
+   {
+    "id": 10763,
+    "name": "News"
+   },
+   {
+    "id": 10764,
+    "name": "Reality"
+   },
+   {
+    "id": 10765,
+    "name": "Science-Fiction & Fantastique"
+   },
+   {
+    "id": 10766,
+    "name": "Soap"
+   },
+   {
+    "id": 10767,
+    "name": "Talk"
+   },
+   {
+    "id": 10768,
+    "name": "War & Politics"
+   },
+   {
+    "id": 37,
+    "name": "Western"
+   }
+  ]
+ },
+ "movies": [
+  {
+   "tmdb_id": 653,
+   "title": "Nosferatu",
+   "year": 1922,
+   "poster": "https://image.tmdb.org/t/p/w500/9WUpFfsUIHuiY4MwTEw46Rvf1Od.jpg",
+   "backdrop": "https://image.tmdb.org/t/p/w1280/cA9iGtvjRGJHzDBfrq48l0eyCvA.jpg",
+   "overview": "En 1838, Hutter, jeune clerc de notaire, part conclure une vente avec un châtelain des Carpathes. Après des rencontres menaçantes et de funestes présages, il est reçu par le comte Orlock qui n'est autre que la réincarnation du vampire Nosferatu, créature qui ne peut vivre qu'en suçant le sang des humains. Ce chef-d'œuvre du cinéma muet d'épouvante tourné en décors naturels est la première adaptation fidèle du célèbre roman de Bram Stocker, Dracula, publié en 1897.",
+   "vote_average": 7.6,
+   "release_date": "1922-02-16",
+   "runtime": 95,
+   "original_language": "de",
+   "genre_ids": [
+    27,
+    14
+   ]
+  },
+  {
+   "tmdb_id": 10378,
+   "title": "Big Buck Bunny",
+   "year": 2008,
+   "poster": "https://image.tmdb.org/t/p/w500/i9jJzvoXET4D9pOkoEwncSdNNER.jpg",
+   "backdrop": "https://image.tmdb.org/t/p/w1280/xtdybjRRZ15mCrPOvEld305myys.jpg",
+   "overview": "Dans un monde coloré, tout va pour le mieux : un gros lapin se réveille et sort de sa tanière. Il respire à pleins poumons les essences du printemps et admire les papillons. Seulement, c'est sans compter la méchanceté de trois rongeurs (Frank, Rinky et Gamera) qui tuent plusieurs de ces papillons sous les yeux abasourdis du lapin. Celui-ci décide alors de se venger. Après une longue préparation de divers pièges, les trois mammifères vont respectivement se faire faucher par un tronc en balancement, se faire catapulter et finir en cerf-volant.",
+   "vote_average": 6.5,
+   "release_date": "2008-04-10",
+   "runtime": 9,
+   "original_language": "en",
+   "genre_ids": [
+    16,
+    35,
+    10751
+   ]
+  },
+  {
+   "tmdb_id": 45745,
+   "title": "Sintel",
+   "year": 2010,
+   "poster": "https://image.tmdb.org/t/p/w500/l98Zns4oQe1BSvbF4hJ8oL6VSf0.jpg",
+   "backdrop": "https://image.tmdb.org/t/p/w1280/msqeiEyIRpPAtrCeRGFNZQ9tkJL.jpg",
+   "overview": "Une jeune femme solitaire, Sintel, probablement orpheline, secourt et se lie d'amitié avec un dragonneau, qu'elle nomme Scales. Mais lorsque celui-ci se fait enlever par un dragon adulte, Sintel décide de se lancer dans une dangereuse quête pour retrouver son compagnon.",
+   "vote_average": 7.3,
+   "release_date": "2010-09-30",
+   "runtime": 15,
+   "original_language": "en",
+   "genre_ids": [
+    16,
+    14,
+    12
+   ]
+  },
+  {
+   "tmdb_id": 19,
+   "title": "Metropolis",
+   "year": 1927,
+   "poster": "https://image.tmdb.org/t/p/w500/vHDWZOpupmKB7iNuiWFqnUSjfmN.jpg",
+   "backdrop": "https://image.tmdb.org/t/p/w1280/eeMoFKxjjiCi6iep2GEZtSAMYIr.jpg",
+   "overview": "En 2026, une métropole à l’architecture fantastique vit sous le joug d’un groupe de tyrans. Les aristocrates se prélassent et se divertissent dans de somptueuses demeures et de luxuriants jardins, tandis que la grande masse de la population travaille, dort et survit durement dans les profondeurs de la terre. Le fils du maître de la ville découvre avec effarement l’existence du monde souterrain, où se rencontrent en secret les ouvriers, peu enclins à supporter pour toujours leur situation. Pendant ce temps, un savant invente une femme‐robot qui doit détourner les opprimés de leur révolte…",
+   "vote_average": 8.1,
+   "release_date": "1927-01-10",
+   "runtime": 150,
+   "original_language": "de",
+   "genre_ids": [
+    18,
+    878
+   ]
+  },
+  {
+   "tmdb_id": 775,
+   "title": "Le Voyage dans la Lune",
+   "year": 1902,
+   "poster": "https://image.tmdb.org/t/p/w500/3jD6TlobtVWK5jDUCyPGy6nEzm4.jpg",
+   "backdrop": "https://image.tmdb.org/t/p/w1280/g67r1eiQD3ERSEQFCFkSn7TeGw5.jpg",
+   "overview": "Lors d'un colloque d'astronomie, le professeur Barbenfouillis propose à ses confrères d'organiser une expédition sur la Lune. Son idée est de s'y faire envoyer à l'aide d'un obus spatial qui sera propulsé au moyen d'un canon géant. Le lancement réussit et les six savants embarqués découvrent que la lune est habitée par une population locale, les Sélénites, et sont faits prisonniers.",
+   "vote_average": 7.9,
+   "release_date": "1902-06-15",
+   "runtime": 13,
+   "original_language": "fr",
+   "genre_ids": [
+    12,
+    878,
+    35
+   ]
+  },
+  {
+   "tmdb_id": 603,
+   "title": "Matrix",
+   "year": 1999,
+   "poster": "https://image.tmdb.org/t/p/w500/pEoqbqtLc4CcwDUDqxmEDSWpWTZ.jpg",
+   "backdrop": "https://image.tmdb.org/t/p/w1280/tlm8UkiQsitc8rSuIAscQDCnP8d.jpg",
+   "overview": "Programmeur anonyme dans un service administratif le jour, Thomas Anderson devient Neo la nuit venue. Sous ce pseudonyme, il est l'un des pirates les plus recherchés du cyber‐espace. À cheval entre deux mondes, Neo est assailli par d'étranges songes et des messages cryptés provenant d'un certain Morpheus. Celui‐ci l'exhorte à aller au‐delà des apparences et à trouver la réponse à la question qui hante constamment ses pensées : qu'est‐ce que la Matrice ? Nul ne le sait, et aucun homme n'est encore parvenu à en percer les défenses. Mais Morpheus est persuadé que Neo est l'Élu, le libérateur mythique de l'humanité annoncé selon la prophétie. Ensemble, ils se lancent dans une lutte sans retour contre la Matrice et ses terribles agents…",
+   "vote_average": 8.3,
+   "release_date": "1999-03-31",
+   "runtime": 136,
+   "original_language": "en",
+   "genre_ids": [
+    28,
+    878
+   ]
+  },
+  {
+   "tmdb_id": 27205,
+   "title": "Inception",
+   "year": 2010,
+   "poster": "https://image.tmdb.org/t/p/w500/aej3LRUga5rhgkmRP6XMFw3ejbl.jpg",
+   "backdrop": "https://image.tmdb.org/t/p/w1280/8ZTVqvKDQ8emSGUEMjsS4yHAwrp.jpg",
+   "overview": "Dom Cobb est un voleur expérimenté, le meilleur dans l'art dangereux de l'extraction, voler les secrets les plus intimes enfouis au plus profond du subconscient durant une phase de rêve, lorsque l'esprit est le plus vulnérable. Les capacités de Cobb ont fait des envieux dans le monde tourmenté de l'espionnage industriel alors qu'il devient fugitif en perdant tout ce qu'il a un jour aimé. Une chance de se racheter lui est alors offerte. Une ultime mission grâce à laquelle il pourrait retrouver sa vie passée mais uniquement s'il parvient à accomplir l'impossible inception.",
+   "vote_average": 8.4,
+   "release_date": "2010-07-15",
+   "runtime": 148,
+   "original_language": "en",
+   "genre_ids": [
+    28,
+    878,
+    80
+   ]
+  },
+  {
+   "tmdb_id": 157336,
+   "title": "Interstellar",
+   "year": 2014,
+   "poster": "https://image.tmdb.org/t/p/w500/1pnigkWWy8W032o9TKDneBa3eVK.jpg",
+   "backdrop": "https://image.tmdb.org/t/p/w1280/8sNiAPPYU14PUepFNeSNGUTiHW.jpg",
+   "overview": "Dans un futur proche, face à une Terre exsangue, un groupe d’explorateurs utilise un vaisseau interstellaire pour franchir un trou de ver permettant de parcourir des distances jusque‐là infranchissables. Leur but : trouver un nouveau foyer pour l’humanité.",
+   "vote_average": 8.5,
+   "release_date": "2014-11-04",
+   "runtime": 169,
+   "original_language": "en",
+   "genre_ids": [
+    12,
+    18,
+    878
+   ]
+  },
+  {
+   "tmdb_id": 680,
+   "title": "Pulp Fiction",
+   "year": 1994,
+   "poster": "https://image.tmdb.org/t/p/w500/4TBdF7nFw2aKNM0gPOlDNq3v3se.jpg",
+   "backdrop": "https://image.tmdb.org/t/p/w1280/suaEOtk1N1sgg2MTM7oZd2cfVp3.jpg",
+   "overview": "L’odyssée sanglante et burlesque de petits malfrats dans la jungle d’Hollywood : Deux petits tueurs, un dangereux gangster marié à une camée, un boxeur roublard, des prêteurs sur gages sadiques, un caïd élégant et dévoué, un dealer bon mari et deux tourtereaux à la gâchette facile.",
+   "vote_average": 8.5,
+   "release_date": "1994-09-10",
+   "runtime": 154,
+   "original_language": "en",
+   "genre_ids": [
+    53,
+    80,
+    35
+   ]
+  },
+  {
+   "tmdb_id": 194,
+   "title": "Le Fabuleux Destin d'Amélie Poulain",
+   "year": 2001,
+   "poster": "https://image.tmdb.org/t/p/w500/tdXtLG6L1QMwrv0MNdW6B9IwC8B.jpg",
+   "backdrop": "https://image.tmdb.org/t/p/w1280/6n53UI4mX9QMfe2S0Pgt8mGebY1.jpg",
+   "overview": "Amélie, une jeune serveuse dans un bar de Montmartre, passe son temps à observer les gens et à laisser son imagination divaguer. Elle s'est fixée un but : faire le bien de ceux qui l'entourent. Elle invente alors des stratagèmes pour intervenir incognito dans leur existence. Le chemin d'Amélie est jalonné de rencontres: Georgette, la buraliste hypocondriaque, Lucien, le commis d'épicerie, Madeleine Wallace, la concierge portée sur le porto et les chiens empaillés, ou encore Raymond Dufayel alias « l'homme de verre », son voisin qui ne vit qu'à travers une reproduction d'un tableau de Renoir. Cette quête du bonheur amène Amélie à faire la connaissance de Nino Quincampoix, un étrange « prince charmant ». Celui-ci partage son temps entre un train fantôme et un sex-shop, et cherche à identifier un inconnu dont la photo réapparaît sans cesse dans plusieurs cabines de photomaton.",
+   "vote_average": 7.9,
+   "release_date": "2001-04-25",
+   "runtime": 120,
+   "original_language": "fr",
+   "genre_ids": [
+    35,
+    10749
+   ]
+  },
+  {
+   "tmdb_id": 129,
+   "title": "Le Voyage de Chihiro",
+   "year": 2001,
+   "poster": "https://image.tmdb.org/t/p/w500/12TAqK0AUgdcYE9ZYZ9r7ASbH5Q.jpg",
+   "backdrop": "https://image.tmdb.org/t/p/w1280/mSDsSDwaP3E7dEfUPWy4J0djt4O.jpg",
+   "overview": "Chihiro, 10 ans, a tout d’une petite fille capricieuse. Elle s’apprête à emménager avec ses parents dans une nouvelle demeure. Sur la route, la petite famille se retrouve face à un immense bâtiment rouge au centre duquel s’ouvre un long tunnel. De l’autre côté du passage se dresse une ville fantôme. Les parents découvrent dans un restaurant désert de nombreux mets succulents et ne tardent pas à se jeter dessus. Ils se retrouvent alors transformés en cochons. Prise de panique, Chihiro s’enfuit et se dématérialise progressivement. L’énigmatique Haku se charge de lui expliquer le fonctionnement de l’univers dans lequel elle vient de pénétrer. Pour sauver ses parents, la fillette va devoir faire face à la terrible sorcière Yubaba, qui arbore les traits d’une harpie méphistophélique.",
+   "vote_average": 8.5,
+   "release_date": "2001-07-20",
+   "runtime": 126,
+   "original_language": "ja",
+   "genre_ids": [
+    16,
+    10751,
+    14,
+    12
+   ]
+  },
+  {
+   "tmdb_id": 862,
+   "title": "Toy Story",
+   "year": 1995,
+   "poster": "https://image.tmdb.org/t/p/w500/4cWLRhub0yY9VJpdw0nqoTPYyiN.jpg",
+   "backdrop": "https://image.tmdb.org/t/p/w1280/8AqWECiUHnz1Crj69uB9vhiK9Le.jpg",
+   "overview": "Dans un monde où les jouets vivent leur vie quand les humains ne sont pas présents, Toy Story emmène les spectateurs dans un voyage fantastique vu principalement par les yeux de deux rivaux : Woody, un cow-boy, et Buzz l'Éclair, un ranger de l’espace. Ce duo va devoir apprendre à mettre ses différences de côté et s'allier, lorsqu’il sera séparé de son propriétaire Andy.",
+   "vote_average": 8.0,
+   "release_date": "1995-11-22",
+   "runtime": 81,
+   "original_language": "en",
+   "genre_ids": [
+    10751,
+    35,
+    16,
+    12
+   ]
+  },
+  {
+   "tmdb_id": 8587,
+   "title": "Le Roi lion",
+   "year": 1994,
+   "poster": "https://image.tmdb.org/t/p/w500/n6UChiAOSTHGih2FBactLjA4Cdt.jpg",
+   "backdrop": "https://image.tmdb.org/t/p/w1280/wXsQvli6tWqja51pYxXNG1LFIGV.jpg",
+   "overview": "Disney présente l'histoire de Simba, un fougueux lionceau qui « voudrait déjà être roi ». Éloigné par son sombre et ambitieux oncle Scar, Simba profite de la vie avec ses drôles de compagnons Timon et Pumbaa, oubliant son rang et ses responsabilités. Mais son destin l'appelle à rentrer auprès des siens et à reprendre sa place dans le Grand Cercle de la Vie.",
+   "vote_average": 8.2,
+   "release_date": "1994-06-15",
+   "runtime": 88,
+   "original_language": "en",
+   "genre_ids": [
+    16,
+    10751,
+    18
+   ]
+  },
+  {
+   "tmdb_id": 10681,
+   "title": "WALL·E",
+   "year": 2008,
+   "poster": "https://image.tmdb.org/t/p/w500/4ImYwxnu4bOitzS9TDLnantF8mn.jpg",
+   "backdrop": "https://image.tmdb.org/t/p/w1280/nYs4ZwnJBK4AgljhvzwNz7fpr3E.jpg",
+   "overview": "Faites la connaissance de WALL•E (prononcez « Walli ») : WALL•E est le dernier être sur Terre et s’avère être un… petit robot ! 700 ans plus tôt, l’humanité a déserté notre planète laissant à cette incroyable petite machine le soin de nettoyer la Terre. Mais au bout de ces longues années, WALL•E a développé un petit défaut technique : une forte personnalité. Extrêmement curieux, très indiscret, il est surtout un peu trop seul…  Cependant, sa vie s’apprête à être bouleversée avec l’arrivée d’une petite « robote », bien carénée et prénommée EVE. Tombant instantanément et éperdument amoureux d’elle, WALL•E va tout mettre en œuvre pour la séduire. Et lorsqu’EVE est rappelée dans l’espace pour y terminer sa mission, WALL•E n’hésite pas un seul instant : il se lance à sa poursuite… Hors de question pour lui de laisser passer le seul amour de sa vie… Pour être à ses côtés, il est prêt à aller au bout de l’univers et vivre la plus fantastique des aventures !",
+   "vote_average": 8.1,
+   "release_date": "2008-06-26",
+   "runtime": 98,
+   "original_language": "en",
+   "genre_ids": [
+    16,
+    10751,
+    878
+   ]
+  },
+  {
+   "tmdb_id": 354912,
+   "title": "Coco",
+   "year": 2017,
+   "poster": "https://image.tmdb.org/t/p/w500/sZqcEV3KhDITHlUBmyj1a3RRvT9.jpg",
+   "backdrop": "https://image.tmdb.org/t/p/w1280/g7CHF8gTLGooTbP4GznIGwaqAGL.jpg",
+   "overview": "Depuis déjà plusieurs générations, la musique est bannie dans la famille de Miguel. Un vrai déchirement pour le jeune garçon dont le rêve ultime est de devenir un musicien aussi accompli que son idole, Ernesto de la Cruz. Bien décidé à prouver son talent, Miguel, par un étrange concours de circonstances, se retrouve propulsé dans un monde étonnant et coloré lié aux célébrations des ancêtres. Là, il se lie d’amitié avec Hector, un gentil garçon mais un peu filou sur les bords. Ensemble, ils vont accomplir un voyage extraordinaire qui leur révèlera la véritable histoire qui se cache derrière celle de la famille de Miguel…",
+   "vote_average": 8.2,
+   "release_date": "2017-10-27",
+   "runtime": 110,
+   "original_language": "en",
+   "genre_ids": [
+    10751,
+    16,
+    10402,
+    12
+   ]
+  },
+  {
+   "tmdb_id": 238,
+   "title": "Le Parrain",
+   "year": 1972,
+   "poster": "https://image.tmdb.org/t/p/w500/k3uIbYtiuK8pwbCcbma29nTqmgG.jpg",
+   "backdrop": "https://image.tmdb.org/t/p/w1280/tSPT36ZKlP2WVHJLM4cQPLSzv3b.jpg",
+   "overview": "La Seconde Guerre mondiale vient de s'achever. À New York, le « parrain » Don Corleone, l'un des chefs respectés de la mafia, se sent vieillir. Il refuse de s'adapter à son temps et de se lancer, comme ses pairs, dans le trafic de drogue. Une frilosité qui entrave la bonne marche des affaires des autres « familles » et qui lui vaut d'être la cible d'un attentat. Don Corleone survit à ses blessures, mais reste très diminué. Mike, son plus jeune fils, qui jusque-là se tenait à l'écart des affaires de son père, devient le plus dévoué de ses héritiers. Plus efficace que ses frères, Sonny et Fredo, il venge son père et organise l'élimination de ses adversaires…",
+   "vote_average": 8.7,
+   "release_date": "1972-03-14",
+   "runtime": 175,
+   "original_language": "en",
+   "genre_ids": [
+    18,
+    80
+   ]
+  },
+  {
+   "tmdb_id": 348,
+   "title": "Alien, le huitième passager",
+   "year": 1979,
+   "poster": "https://image.tmdb.org/t/p/w500/l8CES84JndFlNfBNMxdLRYaLvI6.jpg",
+   "backdrop": "https://image.tmdb.org/t/p/w1280/gZbcm1ADEXuxs1TsBVOBdk4heGI.jpg",
+   "overview": "En 2122, le Nostromo, vaisseau de commerce, fait route vers la Terre avec à son bord un équipage de sept personnes en hibernation et une cargaison de minerais. Il interrompt soudain sa course suite à la réception d’un mystérieux message provenant d’une planète inexplorée. Réveillé par l’ordinateur de bord, l’équipage se rend sur place et découvre les restes d’un gigantesque vaisseau extraterrestre dont le seul passager semble être mort dans d’étranges circonstances…",
+   "vote_average": 8.2,
+   "release_date": "1979-05-25",
+   "runtime": 118,
+   "original_language": "en",
+   "genre_ids": [
+    27,
+    878
+   ]
+  },
+  {
+   "tmdb_id": 694,
+   "title": "Shining",
+   "year": 1980,
+   "poster": "https://image.tmdb.org/t/p/w500/cnniZQGtjK8kh2tsjih4GtkX6bl.jpg",
+   "backdrop": "https://image.tmdb.org/t/p/w1280/AdKA2F1SzYPhSZdEbjH1Zh75UVQ.jpg",
+   "overview": "Jack Torrance, gardien d’un hôtel fermé l’hiver, sa femme et son fils Danny s’apprêtent à vivre de longs mois de solitude. Danny, qui possède un don de médium, le «Shining», est effrayé à l’idée d’habiter ce lieu, théâtre marqué par de terribles événements passés…",
+   "vote_average": 8.2,
+   "release_date": "1980-05-23",
+   "runtime": 119,
+   "original_language": "en",
+   "genre_ids": [
+    27,
+    53
+   ]
+  },
+  {
+   "tmdb_id": 78,
+   "title": "Blade Runner",
+   "year": 1982,
+   "poster": "https://image.tmdb.org/t/p/w500/zHKWxyG4j404HVeSYHNH4niUpkW.jpg",
+   "backdrop": "https://image.tmdb.org/t/p/w1280/2spEHYDcyE9r9mS7AFEscfKVDzO.jpg",
+   "overview": "2019, Los Angeles. La Terre est surpeuplée et l’humanité est partie coloniser l’espace. Les nouveaux colons sont assistés de Replicants, androïdes que rien ne peut distinguer de l'être humain. Conçus comme de nouveaux esclaves, certains parmi les plus évolués s’affranchissent de leurs chaînes et s’enfuient. Rick Deckard, un ancien Blade Runner, catégorie spéciale de policiers chargés de \"retirer\" ces replicants, accepte une nouvelle mission consistant à retrouver quatre de ces individus qui viennent de regagner la Terre après avoir volé une navette spatiale.",
+   "vote_average": 7.9,
+   "release_date": "1982-06-25",
+   "runtime": 117,
+   "original_language": "en",
+   "genre_ids": [
+    878,
+    18,
+    53
+   ]
+  },
+  {
+   "tmdb_id": 98,
+   "title": "Gladiator",
+   "year": 2000,
+   "poster": "https://image.tmdb.org/t/p/w500/3fDI4D5rWefyUs7kLcvyafwBEmZ.jpg",
+   "backdrop": "https://image.tmdb.org/t/p/w1280/hND7xAaxxBgaIspp9iMsaEXOSTz.jpg",
+   "overview": "Le général romain Maximus est le plus fidèle soutien de l'empereur Marc Aurèle, qu'il a conduit de victoire en victoire avec une bravoure et un dévouement exemplaires. Jaloux du prestige de Maximus, et plus encore de l'amour que lui voue l'empereur, le fils de Marc Aurèle, Commode, s'arroge brutalement le pouvoir, puis ordonne l'arrestation du général et son exécution. Maximus échappe à ses assassins mais ne peut empêcher le massacre de sa famille. Capturé par un marchand d'esclaves, il devient gladiateur et prépare sa vengeance.",
+   "vote_average": 8.2,
+   "release_date": "2000-05-04",
+   "runtime": 155,
+   "original_language": "en",
+   "genre_ids": [
+    28,
+    18,
+    12
+   ]
+  },
+  {
+   "tmdb_id": 76341,
+   "title": "Mad Max : Fury Road",
+   "year": 2015,
+   "poster": "https://image.tmdb.org/t/p/w500/oLy2V6AWSEfdPgKOtrSGnwB3Q2R.jpg",
+   "backdrop": "https://image.tmdb.org/t/p/w1280/uT895WNwm0aIJRtGizcQhrejWUo.jpg",
+   "overview": "Hanté par un lourd passé, Mad Max estime que le meilleur moyen de survivre est de rester seul. Cependant, il se retrouve embarqué par une bande qui parcourt le désert à bord d’un véhicule militaire piloté par l’Impératrice Furiosa. Ils fuient la Citadelle où sévit le terrible Immortan Joe qui s’est fait voler un objet irremplaçable. Enragé, ce Seigneur de guerre envoie ses hommes pour traquer les rebelles impitoyablement…",
+   "vote_average": 7.6,
+   "release_date": "2015-05-13",
+   "runtime": 120,
+   "original_language": "en",
+   "genre_ids": [
+    28,
+    12,
+    878
+   ]
+  },
+  {
+   "tmdb_id": 496243,
+   "title": "Parasite",
+   "year": 2019,
+   "poster": "https://image.tmdb.org/t/p/w500/7hLSzZX2jROmEXz2aEoh6JKUFy2.jpg",
+   "backdrop": "https://image.tmdb.org/t/p/w1280/hiKmpZMGZsrkA3cdce8a7Dpos1j.jpg",
+   "overview": "Toute la famille de Ki-taek est au chômage. Elle s’intéresse particulièrement au train de vie de la richissime famille Park. Mais un incident se produit et les deux familles se retrouvent mêlées, sans le savoir, à une bien étrange histoire…",
+   "vote_average": 8.5,
+   "release_date": "2019-05-30",
+   "runtime": 135,
+   "original_language": "ko",
+   "genre_ids": [
+    35,
+    53,
+    18
+   ]
+  },
+  {
+   "tmdb_id": 13,
+   "title": "Forrest Gump",
+   "year": 1994,
+   "poster": "https://image.tmdb.org/t/p/w500/zi6RNYK1vXjIvpSBgjatXRcFYh2.jpg",
+   "backdrop": "https://image.tmdb.org/t/p/w1280/66Kn4XWhkuPkJxOJyPEx4U2CUfN.jpg",
+   "overview": "À Savannah, État de Géorgie, Forrest Gump, assis sur un banc public, livre à qui veut l’entendre, l’étrange récit de sa vie mouvementée sur trois décennies. Il naît dans un bourg de l’Alabama, affecté d’un quotient intellectuel inférieur à la moyenne et d’une paralysie partielle des jambes. Souvent raillé à l’école, le jeune Forrest se lie d’amitié avec Jenny. Propulsé de l'état d'handicapé physique à celui de vedette du football, de héros du Vietnam au roi de la crevette, des honneurs de la Maison Blanche au bonheur d'une histoire d'amour, Forrest est le symbole d'une époque, un candide dans une Amérique qui a perdu son innocence.",
+   "vote_average": 8.5,
+   "release_date": "1994-06-23",
+   "runtime": 142,
+   "original_language": "en",
+   "genre_ids": [
+    35,
+    18,
+    10749
+   ]
+  },
+  {
+   "tmdb_id": 808,
+   "title": "Shrek",
+   "year": 2001,
+   "poster": "https://image.tmdb.org/t/p/w500/rJIju4i2sENrfTbAXwL9OKv2e1i.jpg",
+   "backdrop": "https://image.tmdb.org/t/p/w1280/2Biv1mSzaaxWOqvcnDZn4GcYEAb.jpg",
+   "overview": "Shrek, un ogre verdâtre, cynique et malicieux, a élu domicile dans un marécage qu’il croit être un havre de paix. Un matin, alors qu’il sort faire sa toilette, il découvre de petites créatures agaçantes qui errent dans son marais. Shrek se rend alors au château du seigneur Lord Farquaad, qui aurait soi‐disant expulsé ces êtres de son royaume. Ce dernier souhaite épouser la princesse Fiona, mais celle‐ci est retenue prisonnière par un abominable dragon. Il lui faut un chevalier assez brave pour secourir la belle. Shrek accepte d’accomplir cette mission. En échange, le seigneur devra débarrasser son marécage de ces créatures envahissantes. Or, la princesse Fiona cache un secret terrifiant qui va entraîner Shrek et son compagnon l’âne dans une palpitante et périlleuse aventure.",
+   "vote_average": 7.8,
+   "release_date": "2001-05-18",
+   "runtime": 89,
+   "original_language": "en",
+   "genre_ids": [
+    16,
+    35,
+    14,
+    12,
+    10751
+   ]
+  }
+ ],
+ "series": [
+  {
+   "tmdb_id": 1396,
+   "title": "Breaking Bad",
+   "year": 2008,
+   "poster": "https://image.tmdb.org/t/p/w500/hVVxgGZFR3JaXmkstnG1IR9Qbt6.jpg",
+   "backdrop": "https://image.tmdb.org/t/p/w1280/tsRy63Mu5cu8etL1X7ZLyf7UP1M.jpg",
+   "overview": "Un professeur de chimie atteint d'un cancer s'associe à un ancien élève pour fabriquer et vendre de la méthamphétamine afin d'assurer l'avenir financier de sa famille.",
+   "vote_average": 9.0,
+   "runtime": null,
+   "original_language": "en",
+   "genre_ids": [
+    18,
+    80
+   ],
+   "first_air_date": "2008-01-20",
+   "number_of_seasons": 5,
+   "number_of_episodes": 62,
+   "seasons": [
+    {
+     "season_number": 1,
+     "episodes": [
+      {
+       "episode_number": 1,
+       "title": "Chute libre",
+       "overview": "Atteint d'un cancer en phase terminale, un prof de chimie se lance dans la fabrication et la vente de méthamphétamines pour assurer l'avenir financier de sa famille.",
+       "runtime": 59,
+       "release_date": "2008-01-20"
+      },
+      {
+       "episode_number": 2,
+       "title": "Le Choix",
+       "overview": "Alors qu'ils viennent de rater un deal, Walt et Jesse doivent se débarrasser de deux corps, tandis que Skyler soupçonne son mari de mijoter quelque chose.",
+       "runtime": 49,
+       "release_date": "2008-01-27"
+      },
+      {
+       "episode_number": 3,
+       "title": "Dérapage",
+       "overview": "Alors que Walt tente de remettre de l'ordre après son premier deal, Skyler est à deux doigts de la vérité au sujet de la double vie de son mari.",
+       "runtime": 49,
+       "release_date": "2008-02-10"
+      },
+      {
+       "episode_number": 4,
+       "title": "Retour aux sources",
+       "overview": "Contraint de révéler à son entourage la vérité sur sa maladie, Walter doit trouver un moyen de financer son traitement contre le cancer.",
+       "runtime": 49,
+       "release_date": "2008-02-17"
+      }
+     ]
+    },
+    {
+     "season_number": 2,
+     "episodes": [
+      {
+       "episode_number": 1,
+       "title": "Traqués",
+       "overview": "Alors qu'ils planifient leurs derniers gros deals, Walt et Jesse craignent que leur unique client ne les tue quand bon lui semblera.",
+       "runtime": 48,
+       "release_date": "2009-03-08"
+      },
+      {
+       "episode_number": 2,
+       "title": "Chasse à l'homme",
+       "overview": "Tandis que la DEA mène une véritable chasse à l'homme pour mettre la main sur Tuco, Skyler demande à Hank de l'aider à retrouver Walt.",
+       "runtime": 48,
+       "release_date": "2009-03-15"
+      },
+      {
+       "episode_number": 3,
+       "title": "Alibi",
+       "overview": "Alors que Hank est à deux doigts de percer la petite activité de Walt, ce dernier décide d'élaborer un plan pour brouiller les pistes.",
+       "runtime": 47,
+       "release_date": "2009-03-22"
+      },
+      {
+       "episode_number": 4,
+       "title": "Au fond du gouffre",
+       "overview": "Alors que Walt essaie de combler le gouffre qui s'est creusé entre Skyler et lui, Jesse se retrouve sans abri après que ses parents l'ont mis à la porte.",
+       "runtime": 48,
+       "release_date": "2009-03-29"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tmdb_id": 94605,
+   "title": "Arcane",
+   "year": 2021,
+   "poster": "https://image.tmdb.org/t/p/w500/ypS7R36Vjcn51zZsXsta5onnaCo.jpg",
+   "backdrop": "https://image.tmdb.org/t/p/w1280/5cvnxEHT3e39DvT6ARw4GNCFrB0.jpg",
+   "overview": "Championnes de leurs villes jumelles et rivales, deux sœurs se battent dans une guerre où font rage des technologies magiques et des perspectives diamétralement opposées.",
+   "vote_average": 8.7,
+   "runtime": null,
+   "original_language": "en",
+   "genre_ids": [
+    16,
+    10759,
+    10765
+   ],
+   "first_air_date": "2021-11-06",
+   "number_of_seasons": 2,
+   "number_of_episodes": 18,
+   "seasons": [
+    {
+     "season_number": 1,
+     "episodes": [
+      {
+       "episode_number": 1,
+       "title": "Welcome to the playground",
+       "overview": "Les sœurs orphelines Vi et Powder causent des remous dans les rues souterraines de Zaun à la suite d'un braquage dans le très huppé Piltover.",
+       "runtime": 44,
+       "release_date": "2021-11-06"
+      },
+      {
+       "episode_number": 2,
+       "title": "Certains mystères ne devraient jamais être résolus",
+       "overview": "Idéaliste, le chercheur Jayce tente de maîtriser la magie par la science malgré les avertissements de son mentor. Le criminel Silco teste une substance puissante.",
+       "runtime": 41,
+       "release_date": "2021-11-06"
+      },
+      {
+       "episode_number": 3,
+       "title": "Cette violence crasse nécessaire au changement",
+       "overview": "Deux anciens rivaux s'affrontent lors d'un défi spectaculaire qui se révèle fatidique pour Zaun. Jayce et Viktor prennent de gros risques pour leurs recherches.",
+       "runtime": 45,
+       "release_date": "2021-11-06"
+      },
+      {
+       "episode_number": 4,
+       "title": "Joyeuse Fête du progrès !",
+       "overview": "Alors que Piltover profite de leur technologie, Jayce et Viktor réfléchissent à ce qu'ils vont faire. Un visage familier ressort de Zaun pour semer la pagaille.",
+       "runtime": 41,
+       "release_date": "2021-11-13"
+      }
+     ]
+    },
+    {
+     "season_number": 2,
+     "episodes": [
+      {
+       "episode_number": 1,
+       "title": "Le fardeau des responsabilités",
+       "overview": "Vi et Caitlyn hésitent sur la meilleure attitude à adopter face à une horrible tragédie qui fait de nombreuses victimes et aggrave les tensions entre les villes jumelles.",
+       "runtime": 41,
+       "release_date": "2024-11-09"
+      },
+      {
+       "episode_number": 2,
+       "title": "Tout regarder brûler",
+       "overview": "Tandis que Piltover prône la guerre, la Basse-Ville évalue ses options. Jinx fait profil bas et imagine son prochain coup. Une conversation décisive a lieu.",
+       "runtime": 40,
+       "release_date": "2024-11-09"
+      },
+      {
+       "episode_number": 3,
+       "title": "Tu m'appelles enfin par mon nom",
+       "overview": "Caitlyn redouble d'efforts pour capturer Jinx. Ambessa accepte une rencontre fatidique. De grands bouleversements secouent Zaun. S'ensuit une découverte choquante...",
+       "runtime": 41,
+       "release_date": "2024-11-09"
+      },
+      {
+       "episode_number": 4,
+       "title": "Peins la ville en bleu",
+       "overview": "Alors que les rumeurs parlent d'un retour de Jinx, Ambessa redouble d'ardeur dans la poursuite de sa cible. Jinx et Sevika s'infiltrent dans le ventre de la bête.",
+       "runtime": 40,
+       "release_date": "2024-11-16"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tmdb_id": 246,
+   "title": "Avatar : Le Dernier Maître de l'air",
+   "year": 2005,
+   "poster": "https://image.tmdb.org/t/p/w500/8RVWqNc0VUX3vh0gIsMxQRBHmnz.jpg",
+   "backdrop": "https://image.tmdb.org/t/p/w1280/kU98MbVVgi72wzceyrEbClZmMFe.jpg",
+   "overview": "Ang est un jeune Maître de l'Air, mais c'est surtout l'Avatar, un être unique qui maîtrise tous les éléments - Feu, Air, Eau et Terre. Lors d'un terrible orage, il sombre dans la mer et hiberne grâce à ses pouvoirs d'Avatar, pour se réveiller un siècle plus tard dans un monde tyrannisé par la puissante Nation du Feu et où il est le dernier représentant de son peuple. Aidé de ses deux amis de la Tribu de l'Eau, Ang va devoir réveiller l'Avatar en lui, apprendre à contrôler tous les éléments et se battre contre la menace que les Maîtres du Feu font peser sur le monde.",
+   "vote_average": 8.8,
+   "runtime": 24,
+   "original_language": "en",
+   "genre_ids": [
+    16,
+    10759,
+    10765
+   ],
+   "first_air_date": "2005-02-21",
+   "number_of_seasons": 3,
+   "number_of_episodes": 61,
+   "seasons": [
+    {
+     "season_number": 1,
+     "episodes": [
+      {
+       "episode_number": 1,
+       "title": "Le garçon bloqué dans l'iceberg",
+       "overview": "Sokka et Katara, deux adolescents frères et sœurs vivants au pôle Sud, découvrent Aang et son bison volant, Appa, emprisonnés dans un iceberg. Après que Katara l'a libéré accidentellement, Aang apprend qu'il est le dernier maître de l'Air vivant.\n\nEntre temps, sa décongélation attire l'attention de Zuko de la nation du Feu.",
+       "runtime": 24,
+       "release_date": "2005-02-21"
+      },
+      {
+       "episode_number": 2,
+       "title": "Le retour de l'Avatar",
+       "overview": "Le prince Zuko attaque la tribu de l'Eau du sud cherchant à capturer l'Avatar.\n\nKatara et Sokka volent au secours d'Aang sur Appa.",
+       "runtime": 24,
+       "release_date": "2005-02-21"
+      },
+      {
+       "episode_number": 3,
+       "title": "Le temple de l'Air austral",
+       "overview": "Sur la route du pôle Nord, Aang, Sokka et Katara visitent l'ancienne demeure d'Aang, le temple de l'Air austral. Aang apprend que le génocide de son peuple est l'œuvre de la nation du Feu; sa colère déclenche l'état d'Avatar, qui avertit chaque peuple (tribus de l'Eau, nation du Feu, royaume de la Terre, nomades de l'Air) que l'Avatar est de retour.\n\nPendant ce temps, Zuko et son oncle, Iroh, doivent réparer leur bateau dans un port de la nation du Feu commandé par un rival, le commandant Zhao.",
+       "runtime": 25,
+       "release_date": "2005-02-25"
+      },
+      {
+       "episode_number": 4,
+       "title": "Les guerrières de Kyoshi",
+       "overview": "Pendant qu'Aang et ses amis entament le survole du vaste Royaume de la terre, ils sont capturés par des femmes guerrières de l'île de Kyoshi. Sokka s'entraîne avec les guerrières de l'île tandis qu'Aang prend la grosse tête et laisse les villageois le vénérer.",
+       "runtime": 24,
+       "release_date": "2005-03-04"
+      }
+     ]
+    },
+    {
+     "season_number": 2,
+     "episodes": [
+      {
+       "episode_number": 1,
+       "title": "L'état d'Avatar",
+       "overview": "Après avoir quitté le pôle nord, Aang et ses compagnons se rendent au royaume de la Terre afin d'être escortés jusqu'à Omashu, pour que Aang puisse apprendre la maîtrise de la Terre auprès du Bumi. Un général de la Terre propose à Aang de l'aider à passer dans l'état d'Avatar afin qu'il puisse vaincre le seigneur du Feu sans passer par l'apprentissage.\n\nPendant ce temps Azula annonce à Zuko que le seigneur du Feu lui a pardonné, ainsi qu'à Iroh, et qu'ils peuvent retourner avec elle au royaume du Feu.",
+       "runtime": 25,
+       "release_date": "2006-03-17"
+      },
+      {
+       "episode_number": 2,
+       "title": "La grotte des amoureux",
+       "overview": "Sur la route d'Omashu Aang et ses amis rencontrent une troupe de chanteurs qui les conduit à un tunnel appelé \"la grotte des amoureux\". Dans ces tunnels Aang, Katara et Appa sont séparés de Soka et des chanteurs.\n\nDe leur coté, Zuko et son oncle sont hébergés par une femme et sa fille, après que ce dernier a accidentellement bu du thé empoisonné. La fille, Song, explique à Zuko les effets de la guerre du point de vue d'un civil.",
+       "runtime": 25,
+       "release_date": "2006-03-24"
+      },
+      {
+       "episode_number": 3,
+       "title": "Retour à Omashu",
+       "overview": "Aang et son groupe constatent que Omashu a été capturée par la nation du Feu. Ils s'infiltrent dans la cité et sont capturés par des soldats du Feu, mais ceux-ci les relachent en croyant Sokka victime d'une grave maladie. Ils rencontrent alors la résistance et permettent aux citoyens de s'échapper en simulant une épidémie.\n\nEn quittant la ville, ils constatent que TomTom, le très jeune fils du gouverneur d'Omashu les a accompagné. Ils proposent au gouverneur de l'échanger contre le roi Bumi.",
+       "runtime": 25,
+       "release_date": "2006-04-07"
+      },
+      {
+       "episode_number": 4,
+       "title": "Le marais",
+       "overview": "Alors que Aang et ses amis survolent un marais, l'Avatar croit être appelé. Sokka le persuade que ce n'est rien, mais plusieurs tornades apparaissent et les jettent au sol. Séparés de Appa et de Momo, ils sont victimes d'hallucinations et cherchent leur chemin, pendant qu'Appa et Momo sont capturés.\n\nDe son coté, Zuko vole de la nourriture pour lui et son oncle.",
+       "runtime": 24,
+       "release_date": "2006-04-14"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

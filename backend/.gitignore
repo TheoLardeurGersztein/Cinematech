@@ -1,20 +1,11 @@
-# Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[cod]
-*$py.class
-
-# Local development settings
 .env
-
-# Static files
 /staticfiles/
-
-# Media files
 /media/
-
-# Virtual environment
+/demo_media/
 venv/
-
-#Sqlite Database
-db.sqlite3
 .venv/
+db.sqlite3
+.pytest_cache/
+.ruff_cache/

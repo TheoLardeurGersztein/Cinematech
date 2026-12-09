@@ -1,0 +1,11 @@
+# Direct runtime dependencies. Regenerate requirements.txt with:
+#   see the header of requirements.txt (pins are resolved for Python 3.10)
+# (production may run Python 3.10: keep everything compatible with it)
+Django>=5.2,<5.3
+djangorestframework
+djangorestframework-simplejwt
+django-cors-headers
+django-filter
+python-dotenv
+requests
+guessit

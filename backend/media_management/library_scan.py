@@ -1,0 +1,240 @@
+"""Library import: video files on disk -> Movie / Series / Episode rows (idempotent)."""
+
+import logging
+import shutil
+import subprocess
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Dict, List, Optional
+
+from django.conf import settings
+from django.db import transaction
+from django.utils import timezone
+from guessit import guessit
+
+from . import tmdb
+from .models import Episode, Movie, MovieGenre, Series, SeriesGenre
+
+logger = logging.getLogger(__name__)
+
+VIDEO_EXTENSIONS = {".mp4", ".mkv", ".avi", ".mov", ".m4v", ".webm", ".wmv", ".mpg", ".mpeg"}
+
+
+@dataclass
+class ScanReport:
+    added: List[str] = field(default_factory=list)
+    updated: List[str] = field(default_factory=list)
+    already_exists: List[str] = field(default_factory=list)
+    not_found: List[str] = field(default_factory=list)
+    unparsed: List[str] = field(default_factory=list)
+    errors: List[str] = field(default_factory=list)
+
+    def summary(self, label: str) -> str:
+        lines = [
+            f"{label}: {len(self.added)} added, {len(self.updated)} updated, {len(self.already_exists)} already known"
+        ]
+        for name, items in (
+            ("not found on TMDB", self.not_found),
+            ("unparsable file names", self.unparsed),
+            ("errors", self.errors),
+        ):
+            if items:
+                lines.append(f"  {name} ({len(items)}):")
+                lines.extend(f"    - {item}" for item in items)
+        return "\n".join(lines)
+
+
+def _is_hidden(path: Path, root: Path) -> bool:
+    return any(part.startswith(".") for part in path.relative_to(root).parts)
+
+
+def video_files(root: Path) -> List[Path]:
+    if not root.is_dir():
+        return []
+    return sorted(
+        p for p in root.rglob("*") if p.is_file() and p.suffix.lower() in VIDEO_EXTENSIONS and not _is_hidden(p, root)
+    )
+
+
+def probe_duration(path: Path) -> Optional[int]:
+    """Duration in whole seconds: ffprobe if on PATH, else imageio_ffmpeg. None when unreadable."""
+    ffprobe = shutil.which("ffprobe")
+    try:
+        if ffprobe:
+            out = subprocess.run(
+                [ffprobe, "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(path)],
+                capture_output=True, text=True, timeout=60, check=True,
+            )  # fmt: skip
+            return round(float(out.stdout.strip()))
+        import imageio_ffmpeg
+
+        _, seconds = imageio_ffmpeg.count_frames_and_secs(str(path))
+        return round(seconds)
+    except (OSError, ValueError, RuntimeError, subprocess.SubprocessError, ImportError) as exc:
+        logger.warning("Cannot read the duration of %s: %s", path, exc)
+        return None
+
+
+def _relative(path: Path, root: Path) -> str:
+    return path.relative_to(root).as_posix()
+
+
+def _ensure_genres(model, ids: List[int], names: List[str]) -> List[int]:
+    for genre_id, name in zip(ids, names, strict=False):
+        model.objects.update_or_create(id=genre_id, defaults={"name": name})
+    return ids
+
+
+def _metadata_fields(detail: Dict) -> Dict:
+    return {
+        "tmdb_id": detail["tmdb_id"],
+        "title": detail["title"],
+        "poster": detail["poster"],
+        "backdrop": detail["backdrop"],
+        "synopsis": detail["overview"],
+        "vote_average": detail["vote_average"],
+        "original_language": detail["original_language"],
+    }
+
+
+def scan_movies(root: Optional[Path] = None, dry_run: bool = False) -> ScanReport:
+    root = Path(root or settings.MEDIA_MOVIES_DIR)
+    report = ScanReport()
+    for path in video_files(root):
+        rel = _relative(path, root)
+        try:
+            _scan_movie_file(path, rel, dry_run, report)
+        except tmdb.TmdbError as exc:
+            report.errors.append(f"{rel}: {exc}")
+    return report
+
+
+def _scan_movie_file(path: Path, rel: str, dry_run: bool, report: ScanReport) -> None:
+    known = Movie.objects.filter(file_path=rel).first()
+    if known is not None:
+        if known.duration is None and not dry_run:
+            known.duration = probe_duration(path)
+            known.save(update_fields=["duration"])
+            report.updated.append(rel)
+        else:
+            report.already_exists.append(rel)
+        return
+    info = guessit(path.name, {"type": "movie"})
+    title, year = info.get("title"), info.get("year")
+    if not title:
+        report.unparsed.append(rel)
+        return
+    match = tmdb.find_best_match("movie", str(title), year)
+    if match is None:
+        report.not_found.append(f"{rel} (searched: {title} {year or ''})".strip())
+        return
+    existing = Movie.objects.filter(tmdb_id=match["id"]).first()
+    if existing is not None and existing.file_path and existing.file_path != rel:
+        report.errors.append(f"{rel}: TMDB {match['id']} is already linked to {existing.file_path}")
+        return
+    if dry_run:
+        report.added.append(f"{rel} -> {match.get('title')}")
+        return
+    detail = tmdb.detail("movie", match["id"])
+    duration = probe_duration(path)
+    with transaction.atomic():
+        values = _metadata_fields(detail)
+        values.update(
+            release_date=tmdb.parse_date(detail["release_date"]),
+            runtime=detail["runtime"],
+            file_path=rel,
+            duration=duration,
+        )
+        if existing is not None:
+            for key, value in values.items():
+                setattr(existing, key, value)
+            existing.save()
+            movie = existing
+            report.updated.append(rel)
+        else:
+            movie = Movie.objects.create(added_at=timezone.now(), **values)
+            report.added.append(f"{rel} -> {movie.title}")
+        movie.genres.set(_ensure_genres(MovieGenre, detail["genre_ids"], detail["genres"]))
+
+
+def scan_series(root: Optional[Path] = None, dry_run: bool = False) -> ScanReport:
+    root = Path(root or settings.MEDIA_SERIES_DIR)
+    report = ScanReport()
+    groups: Dict[tuple, List[tuple]] = {}
+    for path in video_files(root):
+        rel = _relative(path, root)
+        info = guessit(rel, {"type": "episode"})
+        title, episode = info.get("title"), info.get("episode")
+        if isinstance(episode, list):
+            episode = episode[0] if episode else None
+        if not title or episode is None:
+            report.unparsed.append(rel)
+            continue
+        season = info.get("season", 1)
+        if isinstance(season, list):
+            season = season[0]
+        groups.setdefault((str(title).casefold(), info.get("year")), []).append(
+            (path, rel, str(title), season, episode)
+        )
+    for (_, year), files in groups.items():
+        title = files[0][2]
+        try:
+            _scan_series_group(title, year, files, dry_run, report)
+        except tmdb.TmdbError as exc:
+            report.errors.append(f"{title}: {exc}")
+    return report
+
+
+def _scan_series_group(title: str, year: Optional[int], files: List[tuple], dry_run: bool, report: ScanReport) -> None:
+    match = tmdb.find_best_match("tv", title, year)
+    if match is None:
+        report.not_found.extend(f"{rel} (searched: {title})" for _, rel, *_ in files)
+        return
+    if dry_run:
+        report.added.extend(f"{rel} -> {match.get('name')}" for _, rel, *_ in files)
+        return
+    detail = tmdb.detail("tv", match["id"])
+    series = Series.objects.filter(tmdb_id=match["id"]).first()
+    values = _metadata_fields(detail)
+    values.update(
+        first_air_date=tmdb.parse_date(detail["release_date"]),
+        number_of_seasons=detail["number_of_seasons"],
+        number_of_episodes=detail["number_of_episodes"],
+    )
+    with transaction.atomic():
+        if series is None:
+            series = Series.objects.create(added_at=timezone.now(), **values)
+        else:
+            for key, value in values.items():
+                setattr(series, key, value)
+            series.save()
+        series.genres.set(_ensure_genres(SeriesGenre, detail["genre_ids"], detail["genres"]))
+    seasons: Dict[int, Dict[int, dict]] = {}
+    for path, rel, _, season_number, episode_number in files:
+        existing = Episode.objects.filter(file_path=rel).first()
+        if existing is not None and existing.duration is not None:
+            report.already_exists.append(rel)
+            continue
+        if season_number not in seasons:
+            try:
+                data = tmdb.season(match["id"], season_number)
+            except tmdb.TmdbNotFound:
+                data = {}
+            seasons[season_number] = {e["episode_number"]: e for e in data.get("episodes", [])}
+        meta = seasons[season_number].get(episode_number, {})
+        episode = (
+            existing
+            or Episode.objects.filter(series=series, season_number=season_number, episode_number=episode_number).first()
+            or Episode(series=series, season_number=season_number, episode_number=episode_number)
+        )
+        was_new = episode.pk is None
+        episode.title = meta.get("name") or episode.title or f"Episode {episode_number}"
+        episode.overview = meta.get("overview") or episode.overview
+        episode.runtime = meta.get("runtime") or episode.runtime
+        episode.release_date = tmdb.parse_date(meta.get("air_date")) or episode.release_date
+        episode.file_path = rel
+        episode.duration = probe_duration(path)
+        episode.save()
+        (report.added if was_new else report.updated).append(
+            f"{rel} -> {series.title} S{season_number}E{episode_number}"
+        )
