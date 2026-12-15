@@ -8,7 +8,7 @@ navigateur ──► nginx (LAN / Tailscale)
                 ├─ /assets/     idem, cache long (fichiers hachés)
                 ├─ /api /admin  ──► /run/cinematech.sock ──► gunicorn ──► Django ──► SQLite (WAL)
                 ├─ /static/     /var/lib/cinematech/static
-                └─ /_protected/ (internal) /srv/media/{movies,series}   ◄── X-Accel-Redirect de Django
+                └─ /_protected/ (internal) /var/www/media/{movies,series}   ◄── X-Accel-Redirect de Django
 ```
 
 Contenu du dossier :
@@ -23,7 +23,7 @@ Contenu du dossier :
 | `env.production.example` | modèle de `backend/.env` |
 | `windows/` | dev sous Windows en dual boot : monter le disque des médias en lecture seule via WSL2 ([guide](windows/README.md)) |
 
-Hypothèses de chemins (à adapter dans les fichiers si besoin) : code dans `/opt/cinematech`, vidéos dans `/srv/media/movies` et `/srv/media/series`, données dans `/var/lib/cinematech`, sauvegardes dans `/var/backups/cinematech`.
+Hypothèses de chemins (à adapter dans les fichiers si besoin) : code dans `/opt/cinematech`, vidéos dans `/var/www/media/movies` et `/var/www/media/series` (point de montage du disque de 4 To), données dans `/var/lib/cinematech`, sauvegardes dans `/var/backups/cinematech`.
 
 ## 1. Première installation
 
@@ -43,19 +43,21 @@ ffprobe -version # ffmpeg et ffprobe sont installés par le paquet ffmpeg
 
 ```bash
 sudo adduser --system --group --home /opt/cinematech cinematech
-sudo mkdir -p /var/lib/cinematech/{static,subtitles} /var/backups/cinematech /srv/media/{movies,series}
+sudo mkdir -p /var/lib/cinematech/{static,subtitles} /var/backups/cinematech /var/www/media/{movies,series}
 sudo chown -R cinematech:cinematech /opt/cinematech /var/lib/cinematech /var/backups/cinematech
 ```
 
 Permissions des médias : les vidéos doivent être **lisibles par l'utilisateur nginx (`www-data`)** (c'est nginx qui les envoie) et lisibles/écrivables par `cinematech` si vous utilisez `remux_library`.
 
 ```bash
-sudo chown -R cinematech:www-data /srv/media
-sudo chmod -R u=rwX,g=rX,o= /srv/media
-sudo chmod g+s /srv/media /srv/media/movies /srv/media/series   # les nouveaux fichiers héritent du groupe
+sudo chown -R cinematech:www-data /var/www/media
+sudo chmod -R u=rwX,g=rX,o= /var/www/media
+sudo chmod g+s /var/www/media /var/www/media/movies /var/www/media/series   # les nouveaux fichiers héritent du groupe
 ```
 
-Rangez les films dans `/srv/media/movies` (`Titre (2010)/Titre (2010).mkv`) et les séries dans `/srv/media/series` (`Série/Season 01/Série S01E01.mkv`). Les sous-titres `.srt`/`.vtt` à côté de la vidéo (`Titre (2010).fr.srt`) sont détectés au scan.
+Les médias sont sous `/var/www`, mais **aucun bloc `server` ne doit les servir directement** : seul `location /_protected/` (marqué `internal`) y accède. Vérifiez qu'aucun site actif n'a `root /var/www;` ou un `alias` vers `/var/www/media` (le site `default` d'Ubuntu utilise `/var/www/html`, sans danger) : `grep -rn "/var/www" /etc/nginx/sites-enabled/`.
+
+Rangez les films dans `/var/www/media/movies` (`Titre (2010)/Titre (2010).mkv`) et les séries dans `/var/www/media/series` (`Série/Season 01/Série S01E01.mkv`). Les sous-titres `.srt`/`.vtt` à côté de la vidéo (`Titre (2010).fr.srt`) sont détectés au scan.
 
 Si les médias sont ailleurs : changez `MEDIA_MOVIES_DIR`/`MEDIA_SERIES_DIR` dans `.env` **et** le `alias` de `location /_protected/` dans `nginx/cinematech-app.conf` (`MEDIA_ROOT` = dossier qui contient `movies/` et `series/`).
 

@@ -30,25 +30,47 @@ param(
 $ErrorActionPreference = 'Stop'
 $env:WSL_UTF8 = '1'
 
-# --- Elevated part: only the "wsl --mount" call -------------------------------------------------
-if ($ElevatedDrive) {
-    "start $(Get-Date -Format s)" | Out-File -FilePath $ElevatedLog -Encoding utf8
-    # The disk may already be attached (bare, or mounted with other options): detach it first.
-    & wsl.exe --unmount $ElevatedDrive *>&1 | Out-File -FilePath $ElevatedLog -Append -Encoding utf8
-    & wsl.exe --mount $ElevatedDrive --type ext4 --options 'ro,noload' --name $MountName *>&1 |
-        Out-File -FilePath $ElevatedLog -Append -Encoding utf8
-    "exit=$LASTEXITCODE" | Out-File -FilePath $ElevatedLog -Append -Encoding utf8
-    exit $LASTEXITCODE
-}
-
 $mountPoint = "/mnt/wsl/$MountName"
 $windowsRoot = "\\wsl.localhost\$Distro\mnt\wsl\$MountName"
 
+function Invoke-Wsl([string[]]$Arguments) {
+    # Runs wsl.exe and decodes its output as UTF-8 (WSL_UTF8=1) whatever the console code page:
+    # piping a native command in Windows PowerShell decodes with the console code page (cp850 here).
+    $psi = New-Object System.Diagnostics.ProcessStartInfo 'wsl.exe'
+    $psi.Arguments = ($Arguments | ForEach-Object { if ($_ -match '\s') { "`"$_`"" } else { $_ } }) -join ' '
+    $psi.UseShellExecute = $false
+    $psi.CreateNoWindow = $true
+    $psi.RedirectStandardOutput = $true
+    $psi.RedirectStandardError = $true
+    $psi.StandardOutputEncoding = New-Object System.Text.UTF8Encoding $false
+    $psi.StandardErrorEncoding = New-Object System.Text.UTF8Encoding $false
+    $p = [System.Diagnostics.Process]::Start($psi)
+    $stderr = $p.StandardError.ReadToEndAsync()
+    $stdout = $p.StandardOutput.ReadToEnd()
+    $p.WaitForExit()
+    [pscustomobject]@{ Out = $stdout.Trim(); Err = $stderr.Result.Trim(); ExitCode = $p.ExitCode }
+}
+
 function Get-NasMount {
-    # Prints "SOURCE OPTIONS" when mounted, nothing otherwise
-    $out = & wsl.exe -d $Distro -u root -- findmnt -n -o SOURCE,OPTIONS $mountPoint 2>$null
-    if ($LASTEXITCODE -eq 0 -and $out) { return ($out | Select-Object -First 1).Trim() }
+    # "SOURCE OPTIONS" when mounted, $null otherwise
+    $r = Invoke-Wsl @('-d', $Distro, '-u', 'root', '--', 'findmnt', '-n', '-o', 'SOURCE,OPTIONS', $mountPoint)
+    if ($r.ExitCode -eq 0 -and $r.Out) { return ($r.Out -split "`n")[0].Trim() }
     return $null
+}
+
+# --- Elevated part: only the "wsl --mount" call -------------------------------------------------
+if ($ElevatedDrive) {
+    $log = @("start $(Get-Date -Format s)")
+    # The disk may already be attached (bare, or mounted with other options): detach it first.
+    # A failure here only means it was not attached.
+    $r = Invoke-Wsl @('--unmount', $ElevatedDrive)
+    $log += "unmount: exit=$($r.ExitCode)"
+    $r = Invoke-Wsl @('--mount', $ElevatedDrive, '--type', 'ext4', '--options', 'ro,noload', '--name', $MountName)
+    $log += "mount: exit=$($r.ExitCode)"
+    $log += ($r.Out, $r.Err | Where-Object { $_ })
+    $log += "seen by the administrator session: $(Get-NasMount)"
+    $log | Out-File -FilePath $ElevatedLog -Encoding utf8
+    exit $r.ExitCode
 }
 
 $disk = Get-Disk | Where-Object { $_.FriendlyName -like $DiskName }
@@ -72,16 +94,24 @@ if (-not $mounted) {
         throw "Administrator prompt refused or closed: nothing was mounted."
     }
     if (Test-Path $log) { Get-Content $log -Encoding UTF8 | Where-Object { $_ -and $_ -notmatch '^start ' } | Write-Host }
-    $mounted = Get-NasMount
-    if (-not $mounted) { throw "Mount failed: see the messages above." }
+    # The mount reaches the distribution through /mnt/wsl; give it a few seconds.
+    for ($i = 0; $i -lt 10 -and -not $mounted; $i++) {
+        $mounted = Get-NasMount
+        if (-not $mounted) { Start-Sleep -Seconds 1 }
+    }
+    if (-not $mounted) {
+        throw ("WSL reports the disk as mounted, but $mountPoint is not visible from the '$Distro' " +
+               "distribution. Diagnose with: wsl --version ; wsl -l -v ; " +
+               "wsl -d $Distro -u root -- findmnt $mountPoint ; wsl -d $Distro -u root -- lsblk -f")
+    }
 }
 
 $source, $options = $mounted -split '\s+', 2
 if ($options -notmatch '(^|,)ro(,|$)') { throw "$mountPoint is not read-only ($options): stopping." }
 
 # Second lock, in the kernel: the block device itself refuses writes.
-& wsl.exe -d $Distro -u root -- blockdev --setro $source
-$deviceRo = (& wsl.exe -d $Distro -u root -- blockdev --getro $source | Select-Object -First 1).Trim()
+$null = Invoke-Wsl @('-d', $Distro, '-u', 'root', '--', 'blockdev', '--setro', $source)
+$deviceRo = (Invoke-Wsl @('-d', $Distro, '-u', 'root', '--', 'blockdev', '--getro', $source)).Out
 
 Write-Host ""
 Write-Host "NAS mounted read-only: $source -> $mountPoint ($options, device ro=$deviceRo)"

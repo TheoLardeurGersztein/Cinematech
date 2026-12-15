@@ -229,7 +229,7 @@ src/
 Django ──HTTP──► 127.0.0.1:8080 ─► [ gluetun : WireGuard NordLynx + pare-feu ] ◄─ network_mode ─ [ qbittorrent-nox ]
 (worker)       └──────────────────────────────────────────────────────────────────────┘
    │                                      │ tout le trafic torrent sort par le tunnel, sinon rien
-   └─ import ─► /srv/media/{movies,series}  ◄── /srv/media/downloads (volume partagé)
+   └─ import ─► /var/www/media/{movies,series}  ◄── /var/www/media/downloads (volume partagé)
 ```
 - **gluetun** prend en charge NordVPN en WireGuard (NordLynx). Son pare-feu intégré bloque tout trafic hors tunnel : si le VPN tombe, qBittorrent n'a plus aucun accès réseau. On filtre sur les serveurs NordVPN **P2P** (option `SERVER_CATEGORIES`, à vérifier dans la doc gluetun). La clé privée WireGuard s'obtient avec un jeton d'accès NordVPN.
 - **qBittorrent-nox** partage le réseau de gluetun (`network_mode: service:gluetun`). Son interface web n'est exposée que sur `127.0.0.1`, pour Django uniquement, jamais sur le LAN ni le tailnet. Le reste du serveur (nginx, Tailscale, SSH) **ne passe pas** par le VPN, ce qui évite le conflit classique entre le client NordVPN et Tailscale.
@@ -239,7 +239,7 @@ Django ──HTTP──► 127.0.0.1:8080 ─► [ gluetun : WireGuard NordLynx 
 **Côté Django**
 - App `downloads` : modèle `Download` (source, magnet ou infohash, `tmdb_id`, type film ou série, statut, progression, taille, ETA, erreur, `requested_by`, dates).
 - Service `downloads/qbit.py` basé sur `qbittorrent-api` : catégorie `cinematech`, dossier de destination dédié, identifiants lus dans l'environnement.
-- **Worker** `manage.py downloads_worker` lancé par une unit systemd. Toutes les 5 s, il synchronise les états. À la fin d'un téléchargement : il vérifie les extensions (vidéo et sous-titres uniquement), choisit le fichier principal, le déplace ou crée un lien dur vers `/srv/media/movies/Titre (Année)/`, lance `ffprobe`, crée le `Movie` avec son `tmdb_id` (déjà connu puisque l'utilisateur a choisi le film), puis supprime le torrent ou le laisse en seed selon un ratio.
+- **Worker** `manage.py downloads_worker` lancé par une unit systemd. Toutes les 5 s, il synchronise les états. À la fin d'un téléchargement : il vérifie les extensions (vidéo et sous-titres uniquement), choisit le fichier principal, le déplace ou crée un lien dur vers `/var/www/media/movies/Titre (Année)/`, lance `ffprobe`, crée le `Movie` avec son `tmdb_id` (déjà connu puisque l'utilisateur a choisi le film), puis supprime le torrent ou le laisse en seed selon un ratio.
 - **Garde-fous** : réservé aux comptes staff, validation stricte des magnets, contrôle de l'espace disque avant ajout, nombre maximal de téléchargements simultanés, aucune exécution de fichier téléchargé, logs d'audit.
 - **Sources** : un onglet « Catalogue libre » qui interroge l'API d'Internet Archive (collection `feature_films`, avec mention de licence), les Blender Open Movies, et un champ « magnet / .torrent » libre pour tes propres sources légales. **Pas de retour des indexeurs de type YTS**, qui existaient dans l'historique du projet : ils distribuent essentiellement des contenus sous droits.
 

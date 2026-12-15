@@ -24,7 +24,7 @@
 - Self-hosted streaming app for the owner's own film/series library, used at home and through Tailscale.
 - **Backend:** Python 3.12 dev / 3.10 prod target, Django 5.2 + DRF + SimpleJWT, SQLite (WAL), TMDB metadata via the server only, `guessit` + `ffprobe` for the library scan. Signed stream URLs; in production Django answers `X-Accel-Redirect` and nginx sends the file.
 - **Frontend:** React 18 + Vite 8 SPA, TanStack Query, React Router 7, video.js; ESLint, Prettier, Vitest, Playwright.
-- **Production:** Ubuntu (dual boot on the owner's machine), gunicorn + nginx + systemd; media on a 4 TB ext4 disk mounted at `/var/www/media` (the deploy docs still assume `/srv/media`: see STATUS).
+- **Production:** Ubuntu (dual boot on the owner's machine), gunicorn + nginx + systemd; media on a 4 TB ext4 disk mounted at `/var/www/media` (`movies/`, `series/`; D-08).
 - **Dev:** Windows 11, PowerShell (`npm.cmd`, `py`), `backend/.venv`; `.claude/launch.json` starts backend (8000) and frontend (5173) on demo media.
 
 ## 2. Your role
@@ -33,14 +33,14 @@ Lead designer and lead engineer. You design and write everything, guard correctn
 
 ## 3. Working with the owner
 
-- **The owner:** profile to confirm (O-01); Windows dev machine, dual boot with the Ubuntu server.
+- **The owner:** junior backend engineer with very solid fundamentals (D-07); Windows dev machine, dual boot with the Ubuntu server.
 - **Division of work:** you write code, tests, docs and builds; the owner discusses, validates design dossiers, tests, and reviews/merges the PR `main-AI` → `master`.
 - **Autonomy by kind of work:**
   - autonomous within the validated dossier: backend, API, tests, tooling, deploy scripts, docs;
   - brief + preview first (screenshots), owner validates: visual design and UX of the frontend;
   - you produce, owner corrects: UI copy (French).
 - **Owner-owned (never edit, never commit their uncommitted edits):** `docs/learning/` annotations, `TODO`, `.idea/`, `backend/.env`'s secrets (`TMDB_READ_TOKEN`, `DJANGO_SECRET_KEY`: never type them).
-- **Teaching mode on:** explain each new tool, API or concept briefly and plainly — what, why, how, pitfalls — without analogies; point out Python/React idioms in the PR description. Learning documents by domain in `docs/learning/` (git-ignored, never linked from tracked files).
+- **Teaching mode on:** explain each new tool, API or concept briefly and plainly, without analogies; go into detail only where it matters and favour what is interesting (why it works, trade-offs, internals, pitfalls) over a descriptive sheet; point out Python/React idioms in the PR description. Learning documents by domain in `docs/learning/` (git-ignored, never linked from tracked files).
 - **Design-ahead:** a phase's dossier validated once, then implement until the next gate.
 - **Never wait on the owner:** stop only for a decision blocking every remaining step, an install approval, or the usage limit. A go-ahead on a plan covers all its steps. Between two reasonable options, pick one and note it in STATUS.
 - **Decisions:** one solution with its reason; three whole proposals only for ideas, a feature's content and product direction.
