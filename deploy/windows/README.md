@@ -48,25 +48,32 @@ Pour détacher le disque (facultatif, Windows le fait à l'arrêt) :
 powershell -ExecutionPolicy Bypass -File deploy\windows\nas-unmount.ps1
 ```
 
-## Configuration du backend (`backend/.env`)
+## Lancer le backend sur les vrais médias : `dev-nas.ps1`
 
-```ini
-MEDIA_MOVIES_DIR=//wsl.localhost/Ubuntu/mnt/wsl/cinematech-nas/movies
-MEDIA_SERIES_DIR=//wsl.localhost/Ubuntu/mnt/wsl/cinematech-nas/series
-# Base séparée pour ne pas mélanger avec la démo (ignorée par git)
-DATABASE_PATH=C:/Users/<vous>/.../backend/db.nas.sqlite3
-TMDB_READ_TOKEN=<votre jeton TMDB>
-```
+`backend/.env` garde les médias de démo : les tests, la config de lancement par défaut et les
+sessions de Claude ne touchent jamais le NAS. Pour tes tests sur les vrais médias, `dev-nas.ps1`
+monte le disque si besoin, puis lance `manage.py` avec, **pour ce processus seulement**, les chemins
+du NAS et une base séparée `backend/db.nas.sqlite3` (ignorée par git, créée au premier lancement).
 
-Puis, depuis `backend/` :
+Il faut `TMDB_READ_TOKEN` dans `backend/.env` pour le scan.
 
 ```powershell
-.\.venv\Scripts\python.exe manage.py migrate
-.\.venv\Scripts\python.exe manage.py scan_library --dry-run   # aperçu, n'écrit rien
-.\.venv\Scripts\python.exe manage.py scan_library
+powershell -ExecutionPolicy Bypass -File deploy\windows\dev-nas.ps1 scan_library --dry-run   # aperçu, n'écrit rien
+powershell -ExecutionPolicy Bypass -File deploy\windows\dev-nas.ps1 scan_library
+powershell -ExecutionPolicy Bypass -File deploy\windows\dev-nas.ps1                           # runserver sur :8000
 ```
 
+Le frontend se lance comme d'habitude (`npm.cmd run dev` dans `frontend/`) et parle au backend sur
+le port 8000.
+
+## Claude n'a pas accès au NAS
+
+Un hook Claude Code de ton profil (`~/.claude/hooks/nas-guard.js`, déclaré dans
+`~/.claude/settings.json`) bloque tout appel d'outil de Claude qui vise le disque : commandes `wsl`,
+chemins `\\wsl.localhost\...` ou `/mnt/wsl/...`, ces scripts, `db.nas.sqlite3`. C'est un garde-fou
+sur les outils de Claude, pas une protection du système : toi, tu gardes un accès complet.
+
 Le scan ne fait que lire les fichiers ; les sous-titres convertis vont dans `SUBTITLES_CACHE_DIR`
-(sur le disque Windows). Pour revenir aux médias de démo, videz `MEDIA_*_DIR` et `DATABASE_PATH`.
+(sur le disque Windows).
 
 Débit mesuré à travers WSL : environ 150 Mo/s, largement assez pour le streaming et ffprobe.
