@@ -33,9 +33,12 @@ $env:WSL_UTF8 = '1'
 $mountPoint = "/mnt/wsl/$MountName"
 $windowsRoot = "\\wsl.localhost\$Distro\mnt\wsl\$MountName"
 
-function Invoke-Wsl([string[]]$Arguments) {
+function Invoke-Wsl([string[]]$Arguments, [int]$TimeoutSeconds = 120) {
     # Runs wsl.exe and decodes its output as UTF-8 (WSL_UTF8=1) whatever the console code page:
     # piping a native command in Windows PowerShell decodes with the console code page (cp850 here).
+    # Output is read asynchronously and never awaited past the process exit: when wsl.exe starts the
+    # VM, a background WSL process can inherit the pipes and keep them open, so waiting for the end
+    # of the stream would hang forever.
     $psi = New-Object System.Diagnostics.ProcessStartInfo 'wsl.exe'
     $psi.Arguments = ($Arguments | ForEach-Object { if ($_ -match '\s') { "`"$_`"" } else { $_ } }) -join ' '
     $psi.UseShellExecute = $false
@@ -45,10 +48,17 @@ function Invoke-Wsl([string[]]$Arguments) {
     $psi.StandardOutputEncoding = New-Object System.Text.UTF8Encoding $false
     $psi.StandardErrorEncoding = New-Object System.Text.UTF8Encoding $false
     $p = [System.Diagnostics.Process]::Start($psi)
+    $stdout = $p.StandardOutput.ReadToEndAsync()
     $stderr = $p.StandardError.ReadToEndAsync()
-    $stdout = $p.StandardOutput.ReadToEnd()
-    $p.WaitForExit()
-    [pscustomobject]@{ Out = $stdout.Trim(); Err = $stderr.Result.Trim(); ExitCode = $p.ExitCode }
+    if (-not $p.WaitForExit($TimeoutSeconds * 1000)) {
+        $p.Kill()
+        return [pscustomobject]@{ Out = ''; Err = "wsl.exe timed out after $TimeoutSeconds s"; ExitCode = -1 }
+    }
+    # Give the readers a moment to drain what was written, then take whatever is there.
+    [void][System.Threading.Tasks.Task]::WaitAll(@($stdout, $stderr), 3000)
+    $out = if ($stdout.IsCompleted) { $stdout.Result } else { '' }
+    $err = if ($stderr.IsCompleted) { $stderr.Result } else { '' }
+    [pscustomobject]@{ Out = $out.Trim(); Err = $err.Trim(); ExitCode = $p.ExitCode }
 }
 
 function Get-NasMount {
