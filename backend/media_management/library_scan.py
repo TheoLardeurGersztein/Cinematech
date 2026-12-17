@@ -43,6 +43,13 @@ class ScanReport:
         return "\n".join(lines)
 
 
+def _single(value):
+    """First item when guessit found several candidates (it then returns a list, e.g. two years)."""
+    if isinstance(value, list):
+        return value[0] if value else None
+    return value
+
+
 def _is_hidden(path: Path, root: Path) -> bool:
     return any(part.startswith(".") for part in path.relative_to(root).parts)
 
@@ -137,7 +144,7 @@ def _scan_movie_file(path: Path, rel: str, dry_run: bool, report: ScanReport) ->
         (report.updated if changed else report.already_exists).append(rel)
         return
     info = guessit(path.name, {"type": "movie"})
-    title, year = info.get("title"), info.get("year")
+    title, year = _single(info.get("title")), _single(info.get("year"))
     if not title:
         report.unparsed.append(rel)
         return
@@ -183,16 +190,14 @@ def scan_series(root: Optional[Path] = None, dry_run: bool = False) -> ScanRepor
     for path in video_files(root):
         rel = _relative(path, root)
         info = guessit(rel, {"type": "episode"})
-        title, episode = info.get("title"), info.get("episode")
-        if isinstance(episode, list):
-            episode = episode[0] if episode else None
+        title, episode = _single(info.get("title")), _single(info.get("episode"))
         if not title or episode is None:
             report.unparsed.append(rel)
             continue
-        season = info.get("season", 1)
-        if isinstance(season, list):
-            season = season[0]
-        groups.setdefault((str(title).casefold(), info.get("year")), []).append(
+        season = _single(info.get("season"))
+        if season is None:  # not `or 1`: season 0 holds the specials
+            season = 1
+        groups.setdefault((str(title).casefold(), _single(info.get("year"))), []).append(
             (path, rel, str(title), season, episode)
         )
     for (_, year), files in groups.items():

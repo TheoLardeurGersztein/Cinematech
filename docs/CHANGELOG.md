@@ -2,6 +2,11 @@
 
 > Newest first. User-visible changes only.
 
+## 2026-12-17 — Library scan fixes
+### Fixed
+- `scan_library` no longer crashes when guessit finds several candidates in a file name (two years, two titles): the first guess is used.
+- `dev-nas.ps1` passes every argument to `manage.py` (the first one was taken as the WSL distribution name).
+
 ## 2026-12-15 — Windows dev on real media
 ### Changed
 - Production media root is now `/var/www/media` (`env.production.example`, nginx `alias`, deploy guide).

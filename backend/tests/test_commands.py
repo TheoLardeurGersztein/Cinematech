@@ -104,3 +104,22 @@ def test_scan_library_series(settings, monkeypatch):
         ("Episode 2", 2700),
     ]
     assert len(library_scan.scan_series().already_exists) == 2 and Episode.objects.count() == 2
+
+
+@pytest.mark.django_db
+def test_scan_takes_first_guess_when_guessit_returns_lists(settings, monkeypatch):
+    """guessit returns a list when a name holds several candidates (two years, two titles)."""
+    (settings.MEDIA_SERIES_DIR / "Show").mkdir(parents=True)
+    (settings.MEDIA_SERIES_DIR / "Show" / "Show.S01E01.mkv").write_bytes(b"x")
+    (settings.MEDIA_MOVIES_DIR).mkdir(parents=True, exist_ok=True)
+    (settings.MEDIA_MOVIES_DIR / "Film.mkv").write_bytes(b"x")
+    guesses = {"title": ["Show", "Alt"], "year": [2019, 2020], "season": [1, 2], "episode": [1, 2]}
+    monkeypatch.setattr(library_scan, "guessit", lambda name, options: guesses)
+    searched = []
+    monkeypatch.setattr(
+        library_scan.tmdb, "find_best_match", lambda kind, title, year=None: searched.append((kind, title, year))
+    )
+    series = library_scan.scan_series(dry_run=True)
+    movies = library_scan.scan_movies(dry_run=True)
+    assert searched == [("tv", "Show", 2019), ("movie", "Show", 2019)]
+    assert len(series.not_found) == 1 and len(movies.not_found) == 1
