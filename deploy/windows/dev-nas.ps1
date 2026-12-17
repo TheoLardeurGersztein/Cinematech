@@ -11,13 +11,13 @@
 .EXAMPLE
   powershell -ExecutionPolicy Bypass -File deploy\windows\dev-nas.ps1                  # runserver
   powershell -ExecutionPolicy Bypass -File deploy\windows\dev-nas.ps1 scan_library --dry-run
+  Every argument goes to manage.py untouched. There is deliberately no param() block: PowerShell
+  binds script parameters by position, so `scan_library` was taken as the distribution name, and
+  an advanced script would also swallow manage.py flags such as -v as its own common parameters.
 #>
-param(
-    [string]$Distro = 'Ubuntu',
-    [string]$MountName = 'cinematech-nas',
-    [Parameter(ValueFromRemainingArguments = $true)]
-    [string[]]$ManageArgs
-)
+$Distro = 'Ubuntu'
+$MountName = 'cinematech-nas'
+$ManageArgs = @($args)
 
 $ErrorActionPreference = 'Stop'
 $backend = Resolve-Path (Join-Path $PSScriptRoot '..\..\backend')
@@ -29,7 +29,7 @@ $env:MEDIA_MOVIES_DIR = "$root/movies"
 $env:MEDIA_SERIES_DIR = "$root/series"
 $env:DATABASE_PATH = Join-Path $backend 'db.nas.sqlite3'
 
-if (-not $ManageArgs) { $ManageArgs = @('runserver', '127.0.0.1:8000') }
+if ($ManageArgs.Count -eq 0) { $ManageArgs = @('runserver', '127.0.0.1:8000') }
 $python = Join-Path $backend '.venv\Scripts\python.exe'
 $manage = Join-Path $backend 'manage.py'
 if (-not (Test-Path $env:DATABASE_PATH)) { & $python $manage migrate }
