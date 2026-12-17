@@ -1,0 +1,92 @@
+.row {
+  width: 100%;
+}
+
+.title {
+  margin: var(--space-4) 0 0;
+  font-size: var(--fs-lg);
+}
+
+.wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.scroller {
+  display: flex;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--page-gutter) var(--space-4);
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scroll-padding: 0 var(--page-gutter);
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.scroller::-webkit-scrollbar {
+  display: none;
+}
+
+.arrow {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: var(--page-gutter);
+  min-width: 36px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(to right, rgba(10, 10, 15, 0.85), transparent);
+  opacity: 0;
+  transition: opacity 0.2s;
+  z-index: 3;
+}
+
+.wrapper:hover .arrow {
+  opacity: 1;
+}
+
+.arrow:hover:not(:disabled) {
+  background: linear-gradient(to right, rgba(10, 10, 15, 0.95), rgba(10, 10, 15, 0.3));
+}
+
+.arrow::before {
+  content: "";
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border: 3px solid #fff;
+  border-top: none;
+  border-right: none;
+}
+
+.left {
+  left: 0;
+}
+
+.left::before {
+  transform: rotate(45deg);
+}
+
+.right {
+  right: 0;
+  background: linear-gradient(to left, rgba(10, 10, 15, 0.85), transparent);
+}
+
+.right:hover:not(:disabled) {
+  background: linear-gradient(to left, rgba(10, 10, 15, 0.95), rgba(10, 10, 15, 0.3));
+}
+
+.right::before {
+  transform: rotate(-135deg);
+}
+
+@media only screen and (max-width: 767px), (hover: none) {
+  .arrow {
+    display: none;
+  }
+}

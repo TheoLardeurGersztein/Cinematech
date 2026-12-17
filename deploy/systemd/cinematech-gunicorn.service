@@ -1,0 +1,30 @@
+[Unit]
+Description=Cinematech API (gunicorn)
+Requires=cinematech-gunicorn.socket
+After=network.target
+
+[Service]
+# Adjust /opt/cinematech if the project lives elsewhere (see deploy/README.md)
+Type=notify
+User=cinematech
+Group=cinematech
+WorkingDirectory=/opt/cinematech/backend
+EnvironmentFile=/opt/cinematech/backend/.env
+ExecStart=/opt/cinematech/backend/.venv/bin/gunicorn backend.wsgi:application \
+    --workers 3 --threads 2 --timeout 60 \
+    --access-logfile - --error-logfile -
+ExecReload=/bin/kill -s HUP $MAINPID
+KillMode=mixed
+TimeoutStopSec=10
+Restart=on-failure
+RestartSec=3
+
+# Hardening: the app only writes its database, the subtitle cache and the static files
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/cinematech
+
+[Install]
+WantedBy=multi-user.target

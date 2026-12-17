@@ -1,0 +1,12 @@
+[Unit]
+Description=Cinematech daily SQLite backup
+
+[Service]
+Type=oneshot
+User=cinematech
+Group=cinematech
+EnvironmentFile=/opt/cinematech/backend/.env
+ExecStart=/opt/cinematech/deploy/backup-db.sh
+# Create /var/backups/cinematech owned by cinematech first (see deploy/README.md)
+ProtectSystem=strict
+ReadWritePaths=/var/backups/cinematech

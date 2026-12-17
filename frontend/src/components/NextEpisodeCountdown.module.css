@@ -1,0 +1,58 @@
+.overlay {
+  position: absolute;
+  right: var(--space-4);
+  bottom: 84px;
+  z-index: 20;
+}
+
+.panel {
+  font-family: var(--font-family);
+  line-height: 1.4;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background: rgba(10, 10, 15, 0.92);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-panel);
+}
+
+.text {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.buttons {
+  display: flex;
+  gap: var(--space-2);
+}
+
+/* Higher specificity than video.js, which resets every button inside the player. */
+.panel .button {
+  padding: 8px 16px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.panel .primary {
+  background: #fff;
+  color: #111;
+}
+
+.panel .secondary {
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+}
+
+@media only screen and (max-width: 767px) {
+  .overlay {
+    left: var(--space-3);
+    right: var(--space-3);
+    bottom: 64px;
+  }
+}

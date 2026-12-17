@@ -1,0 +1,122 @@
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4) var(--space-3);
+  text-align: center;
+  background: radial-gradient(ellipse at 50% 0%, rgba(124, 58, 237, 0.22), transparent 60%);
+}
+
+.page h1 {
+  font-size: var(--fs-hero);
+  margin: 0;
+}
+
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+  list-style: none;
+  padding: 0;
+  margin: var(--space-3) 0;
+}
+
+.profile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  width: 140px;
+  background: transparent;
+  color: var(--color-text-soft);
+  font-size: var(--fs-base);
+  padding: var(--space-2);
+}
+
+.profile:hover:not(:disabled) .plus {
+  border-color: var(--color-text);
+  color: var(--color-text);
+}
+
+button.profile:hover:not(:disabled) > :first-child {
+  transform: scale(1.06);
+}
+
+.profile > :first-child {
+  transition: transform 0.2s var(--ease);
+}
+
+.profile:hover:not(:disabled) {
+  background: transparent;
+  color: var(--color-text);
+}
+
+.plus {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 96px;
+  height: 96px;
+  border: 2px dashed var(--color-text-muted);
+  border-radius: var(--radius-md);
+  font-size: 3rem;
+  color: var(--color-text-muted);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.input {
+  padding: 0.8em;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: var(--color-input);
+  color: var(--color-text);
+  font-size: var(--font-size-sm);
+}
+
+.colors {
+  display: flex;
+  gap: var(--space-2);
+  justify-content: center;
+}
+
+.swatch {
+  width: 36px;
+  height: 36px;
+  margin: 0;
+  padding: 0;
+  border: 3px solid transparent;
+  border-radius: var(--radius-pill);
+}
+
+.swatch:hover:not(:disabled) {
+  background-color: inherit;
+  border-color: var(--color-text-muted);
+}
+
+.selected,
+.selected:hover:not(:disabled) {
+  border-color: var(--color-text);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.danger {
+  background-color: var(--color-danger);
+}
+
+.error {
+  color: var(--color-danger);
+  font-size: var(--font-size-sm);
+}

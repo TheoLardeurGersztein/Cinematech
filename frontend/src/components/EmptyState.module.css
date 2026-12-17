@@ -1,0 +1,16 @@
+.state {
+  max-width: 600px;
+  margin: var(--space-6) auto;
+  padding: var(--space-3);
+  text-align: center;
+  font-size: var(--fs-sm);
+  color: var(--color-text-muted);
+}
+
+button + button {
+  margin-left: var(--space-2);
+}
+
+.state h2 {
+  padding: 0;
+}

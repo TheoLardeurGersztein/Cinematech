@@ -1,0 +1,11 @@
+[Unit]
+Description=Cinematech gunicorn socket
+
+[Socket]
+ListenStream=/run/cinematech.sock
+# nginx (www-data) must be able to connect
+SocketGroup=www-data
+SocketMode=0660
+
+[Install]
+WantedBy=sockets.target

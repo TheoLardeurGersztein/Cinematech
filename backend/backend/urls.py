@@ -1,52 +1,33 @@
 from django.contrib import admin
-from django.urls import path
-from django.urls import include
+from django.urls import include, path
 from rest_framework import routers
-
-
-
-from media_management import views as media_management_views
-from profiles import views as profiles_view
-from accounts import views as accounts_view
 from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
 
-router = routers.DefaultRouter()
-router.register(r'lib/movies', media_management_views.LibraryMovies)
-router.register(r'lib/series', media_management_views.LibrarySeries)
-router.register(r'profiles', profiles_view.ProfilesView)
+from accounts.views import MeView
+from media_management import tmdb_views
+from media_management.streaming import StreamView
+from media_management.views import GenreList, HomeView, LibraryEpisodes, LibraryMovies, LibrarySeries
+from profiles.views import EpisodeProgressView, MovieProgressView, ProfileViewSet
 
+router = routers.SimpleRouter()
+router.register(r"profiles", ProfileViewSet, basename="profile")
+router.register(r"library/movies", LibraryMovies, basename="library-movie")
+router.register(r"library/episodes", LibraryEpisodes, basename="library-episode")
+router.register(r"library/series", LibrarySeries, basename="library-series")
 
 urlpatterns = [
-    path('admin/', admin.site.urls),
-    path('api/', include(router.urls)),
-
-    path('api/movies/search/', media_management_views.SearchMovies.as_view()),
-    path('api/movies/discover/', media_management_views.DiscoverMovies.as_view()),
-    path('api/series/search/', media_management_views.SearchSeries.as_view()),
-    path('api/series/discover/', media_management_views.DiscoverSeries.as_view()),
-    path('api/tmdb/series/<int:pk>/',    media_management_views.TmbdSeries.as_view()),
-
-    path('api/account/info/', accounts_view.AccountInfoView.as_view(), name='account_info'),
-    path('api/account/token/', TokenObtainPairView.as_view(), name='token_obtain_pair'),
-    path('api/account/token/refresh/', TokenRefreshView.as_view(), name='token_refresh'),
-
-    path('api/account/profiles/', profiles_view.ProfileListView.as_view(), name='profile-list'),
-
-    path('api/profileepisode/<int:profile_id>/<int:episode_id>/', profiles_view.ProfileEpisodeViewSet.as_view({
-        'get': 'retrieve',
-        'post': 'update',
-    })),
-
-    path('api/profilemovie/<int:profile_id>/<int:movie_id>/', profiles_view.ProfileMovieViewSet.as_view({
-        'get': 'retrieve',
-        'post': 'update',
-    })),
-
-    path('api/profiles/<int:profile_id>/continuewatching/', profiles_view.ContinueWatchingViewSet.as_view({
-        'get': 'retrieve',
-    })),
-
-    path('api/profileseries/<int:profile_id>/<int:series_id>/', profiles_view.ProfileSeriesViewSet.as_view({
-        'get': 'retrieve',
-    })),
+    path("admin/", admin.site.urls),
+    path("api/account/token/", TokenObtainPairView.as_view(), name="token_obtain_pair"),
+    path("api/account/token/refresh/", TokenRefreshView.as_view(), name="token_refresh"),
+    path("api/account/me/", MeView.as_view(), name="account-me"),
+    path("api/home/", HomeView.as_view(), name="home"),
+    path("api/library/genres/", GenreList.as_view(), name="library-genres"),
+    path("api/progress/movie/<int:pk>/", MovieProgressView.as_view(), name="progress-movie"),
+    path("api/progress/episode/<int:pk>/", EpisodeProgressView.as_view(), name="progress-episode"),
+    path("api/tmdb/search/", tmdb_views.TmdbSearch.as_view(), name="tmdb-search"),
+    path("api/tmdb/discover/rows/", tmdb_views.TmdbDiscoverRows.as_view(), name="tmdb-discover-rows"),
+    path("api/tmdb/movie/<int:tmdb_id>/", tmdb_views.TmdbMovieDetail.as_view(), name="tmdb-movie"),
+    path("api/tmdb/tv/<int:tmdb_id>/", tmdb_views.TmdbTvDetail.as_view(), name="tmdb-tv"),
+    path("api/stream/<str:kind>/<int:pk>/", StreamView.as_view(), name="stream"),
 ]
+urlpatterns += [path("api/", include(router.urls))]

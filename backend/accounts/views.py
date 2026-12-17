@@ -1,16 +1,8 @@
-from rest_framework import status
-from rest_framework.permissions import IsAuthenticated
-from rest_framework.views import APIView
 from rest_framework.response import Response
+from rest_framework.views import APIView
 
-class AccountInfoView(APIView):
-    permission_classes = [IsAuthenticated]
 
+class MeView(APIView):
     def get(self, request):
         user = request.user
-
-        return Response({
-            'id': user.id,
-            'username': user.username,
-            'email': user.email,
-        })
+        return Response({"id": user.id, "username": user.username, "is_staff": user.is_staff})

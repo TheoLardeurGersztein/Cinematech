@@ -1,0 +1,116 @@
+.page {
+  padding-bottom: var(--space-5);
+}
+
+.hero {
+  background-color: var(--color-surface);
+  background-size: cover;
+  background-position: center 15%;
+}
+
+.scrim {
+  padding: calc(var(--header-height) + var(--space-5)) var(--page-gutter) var(--space-5);
+  min-height: clamp(420px, 62vh, 620px);
+  display: flex;
+  align-items: flex-end;
+  background: var(--gradient-side), var(--gradient-scrim);
+}
+
+.heroInner {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-4);
+  width: 100%;
+}
+
+.poster {
+  flex-shrink: 0;
+  width: 240px;
+  aspect-ratio: var(--card-ratio);
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-panel);
+}
+
+.noPoster {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(160deg, var(--color-input), var(--color-surface));
+  color: var(--color-text-muted);
+  font-size: var(--fs-sm);
+}
+
+.info {
+  flex: 1;
+  min-width: 0;
+  max-width: 760px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--fs-hero);
+  font-weight: 800;
+}
+
+.meta {
+  margin: 0;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--color-text-soft);
+}
+
+.genres {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.genres li {
+  padding: 2px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  text-shadow: none;
+}
+
+.overview {
+  margin: 0;
+  line-height: 1.6;
+  color: var(--color-text);
+}
+
+.body {
+  padding: 0 var(--page-gutter);
+}
+
+@media only screen and (max-width: 767px) {
+  .scrim {
+    min-height: 0;
+    padding-top: calc(var(--header-height) + 120px);
+  }
+
+  .poster {
+    display: none;
+  }
+
+  .actions .btn {
+    flex: 1 1 auto;
+  }
+}

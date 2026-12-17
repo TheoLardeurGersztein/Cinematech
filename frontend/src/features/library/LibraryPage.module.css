@@ -1,0 +1,38 @@
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  padding: 0 var(--page-gutter);
+}
+
+.control {
+  padding: 0.55em 0.9em;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-raised);
+  color: var(--color-text);
+  font-size: var(--fs-sm);
+  min-width: 0;
+}
+
+input.control {
+  flex: 1 1 220px;
+  max-width: 360px;
+}
+
+.more {
+  display: flex;
+  justify-content: center;
+  padding-bottom: var(--space-4);
+}
+
+@media only screen and (max-width: 767px) {
+  .control {
+    flex: 1 1 45%;
+  }
+
+  input.control {
+    flex-basis: 100%;
+    max-width: none;
+  }
+}
